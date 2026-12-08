@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b1120" />
+<meta name="description" content="Glossário técnico offline com mais de 275 siglas de Survey Hidrográfico, Posicionamento, Geofísica, ROV/AUV, Geodésia e Operações Offshore." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Glossário Survey" />
+<link rel="icon" href="data:," />
+<title>Glossário Técnico de Survey &amp; Operações Offshore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  :root{
+    --bg:#0b1120; --bg2:#0e1628; --surface:#121c33; --surface2:#16223d;
+    --line:#22304f; --line2:#2c3d63;
+    --text:#e8eef9; --muted:#9db0cf; --faint:#6d82a6;
+    --accent:#38bdf8; --accent2:#2dd4bf; --accent-ink:#06202e;
+    --star:#fbbf24; --mark:#fde047; --mark-ink:#1a1a05;
+    --danger:#f87171;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(2,6,17,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#eef2f7; --bg2:#e6edf5; --surface:#ffffff; --surface2:#f4f7fb;
+    --line:#d3deeb; --line2:#b9cbe0;
+    --text:#12233d; --muted:#4c617f; --faint:#7d93b1;
+    --accent:#0369a1; --accent2:#0f766e; --accent-ink:#ffffff;
+    --star:#d97706; --mark:#fde047; --mark-ink:#1a1a05;
+    --shadow:0 10px 26px rgba(18,35,61,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Header ---------- */
+  header.hero{
+    background:
+      radial-gradient(900px 340px at 85% -60px, rgba(56,189,248,.16), transparent 60%),
+      radial-gradient(700px 300px at 0% -40px, rgba(45,212,191,.10), transparent 55%),
+      linear-gradient(180deg, var(--bg2), var(--bg));
+    border-bottom:1px solid var(--line);
+    padding:26px 0 20px;
+  }
+  .hero-top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .hero h1{font-size:clamp(1.45rem,4.5vw,2.3rem);line-height:1.12;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .thin{color:var(--accent)}
+  .hero p.lead{margin:0;color:var(--muted);max-width:62ch;font-size:.98rem;line-height:1.55}
+  .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--text);
+    border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;min-height:40px;text-decoration:none;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:118px}
+  .stat b{display:block;font-size:1.3rem;font-family:"IBM Plex Mono",monospace;line-height:1.1}
+  .stat span{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:40;background:color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 0 10px;
+  }
+  .search-row{display:flex;gap:8px;flex-wrap:wrap}
+  .search-box{position:relative;flex:1 1 260px}
+  .search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--faint);pointer-events:none}
+  #q{
+    width:100%;padding:10px 74px 10px 38px;border-radius:12px;border:1px solid var(--line2);
+    background:var(--surface);color:var(--text);font:inherit;font-size:1rem;min-height:46px;outline:none;
+  }
+  #q:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent)}
+  #q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .kbd{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);
+    border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:2px 7px;background:var(--surface2);
+  }
+  #clearQ{
+    position:absolute;right:44px;top:50%;transform:translateY(-50%);display:none;
+    width:36px;height:36px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:1.05rem;border-radius:8px;
+  }
+  .search-box.has-text #clearQ{display:block}
+  .search-box.has-text .kbd{display:none}
+  select#catSel{
+    border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--text);
+    font:inherit;font-weight:600;font-size:.92rem;padding:8px 10px;min-height:46px;max-width:100%;flex:0 1 300px;
+  }
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .seg button{
+    border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.86rem;
+    padding:8px 13px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .seg button svg{width:15px;height:15px}
+  .fav-toggle[aria-pressed="true"]{background:var(--star);border-color:var(--star);color:#231a02}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .chip{
+    flex:none;border:1px solid var(--line2);background:var(--surface);color:var(--muted);
+    border-radius:999px;padding:7px 13px;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer;min-height:38px;white-space:nowrap;
+  }
+  .chip small{font-family:"IBM Plex Mono",monospace;font-weight:600;opacity:.75;margin-left:4px}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .chip.fav-chip[aria-pressed="true"]{background:var(--star);border-color:var(--star);color:#231a02}
+
+  /* ---------- Results ---------- */
+  main{padding:20px 0 8px}
+  .result-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .result-line h2{font-size:1.05rem;margin:0;font-weight:800}
+  .result-line p{margin:0;color:var(--muted);font-size:.88rem}
+  section.cat-block{margin-bottom:30px}
+  .cat-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+  .cat-head .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:700;font-size:.85rem}
+  .cat-head h3{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+  .cat-head span{color:var(--faint);font-size:.82rem;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);
+  }
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .sigla{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.16rem;color:var(--accent);letter-spacing:.01em;word-break:break-word}
+  .en{font-weight:700;font-size:.92rem;line-height:1.35}
+  .def{color:var(--muted);font-size:.9rem;line-height:1.55;margin:0}
+  .card-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .cat-tag{font-size:.72rem;font-weight:700;color:var(--faint);letter-spacing:.02em}
+  .icon-btn{
+    width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line2);
+    background:var(--surface2);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .icon-btn svg{width:17px;height:17px}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .star-btn{font-size:1.15rem;line-height:1}
+  .star-btn[aria-pressed="true"]{color:var(--star);border-color:var(--star)}
+  .copy-btn.copied{color:var(--accent2);border-color:var(--accent2)}
+  mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+
+  /* list view */
+  .grid.list{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .grid.list .card{border:none;border-radius:0;box-shadow:none;padding:10px 14px;flex-direction:row;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+  .grid.list .card:last-child{border-bottom:none}
+  .grid.list .card-main{flex:1;min-width:0}
+  .grid.list .sigla{font-size:1rem}
+  .grid.list .en{display:inline;font-size:.88rem;margin-left:8px}
+  .grid.list .def{font-size:.86rem}
+  .grid.list .card-top{display:contents}
+  .grid.list .card-foot{margin:0;padding:0}
+  .grid.list .cat-tag{display:none}
+  .grid.list .actions{display:flex;gap:6px}
+
+  .empty{
+    border:1px dashed var(--line2);border-radius:var(--radius);padding:34px 18px;text-align:center;color:var(--muted);
+  }
+  .empty b{color:var(--text);display:block;font-size:1.05rem;margin-bottom:6px}
+
+  /* ---------- Info / footer ---------- */
+  .info{margin:34px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .info h2{margin:0 0 10px;font-size:1.15rem}
+  .info h3{margin:18px 0 6px;font-size:.98rem}
+  .info p,.info li{color:var(--muted);line-height:1.6;font-size:.93rem}
+  .info ol,.info ul{margin:6px 0;padding-left:20px}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding:20px 0 30px;color:var(--muted);font-size:.9rem}
+  footer .frow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--surface2);color:var(--text);border:1px solid var(--accent2);border-radius:12px;
+    padding:11px 18px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(3,7,17,.65);z-index:90;
+    display:flex;align-items:center;justify-content:center;padding:16px;
+  }
+  .modal-backdrop[hidden]{display:none}
+  .modal{
+    border:1px solid var(--line2);background:var(--surface);color:var(--text);border-radius:16px;
+    padding:22px;max-width:520px;width:100%;box-shadow:var(--shadow);max-height:88vh;overflow-y:auto;
+  }
+  .modal h2{margin:0 0 10px;font-size:1.15rem}
+  .modal p,.modal li{color:var(--muted);line-height:1.6;font-size:.93rem}
+  .modal ol,.modal ul{padding-left:20px}
+  .stat span{overflow-wrap:normal;word-break:normal}
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    select#catSel{flex:1 1 100%}
+    .seg{flex:1}
+    .seg button{flex:1;justify-content:center}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stat{min-width:0}
+    .stat b{font-size:1.15rem}
+    .grid.list .en{display:block;margin-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .toast{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Glossário Técnico de <span class="thin">Survey</span> &amp; Operações Offshore</h1>
+        <p class="lead">Consulta rápida de siglas, abreviações e termos técnicos da rotina de campo, embarcações e escritório — Survey Hidrográfico, Posicionamento, Geofísica, ROV/AUV, Geodésia e Operações Offshore. Tudo nesta página, sem depender de conexão depois do primeiro acesso.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" id="installBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Instalar app
+        </button>
+        <button class="btn" id="howInstallBtn" type="button">Como instalar</button>
+        <button class="btn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="themeLabel">Tema claro</span>
+        </button>
+      </div>
+    </div>
+    <div class="stats" role="group" aria-label="Resumo do glossário">
+      <div class="stat"><b id="statTotal">–</b><span>termos no glossário</span></div>
+      <div class="stat"><b>21</b><span>seções técnicas</span></div>
+      <div class="stat"><b id="statFav">0</b><span>favoritos salvos ★</span></div>
+      <div class="stat"><b id="statShown">–</b><span>resultados visíveis</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="search-row">
+      <div class="search-box" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar sigla, termo em inglês, definição ou setor… (ex.: multibeam, maré, cabo)" autocomplete="off" aria-label="Buscar no glossário" />
+        <button id="clearQ" type="button" aria-label="Limpar busca">✕</button>
+        <span class="kbd" aria-hidden="true">tecla /</span>
+      </div>
+      <select id="catSel" aria-label="Filtrar por seção técnica"></select>
+      <div class="seg" role="group" aria-label="Modo de visualização">
+        <button type="button" id="viewCards" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Cards
+        </button>
+        <button type="button" id="viewList" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Lista
+        </button>
+      </div>
+      <button class="btn fav-toggle" id="favOnly" type="button" aria-pressed="false">★ Só favoritos</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Seções técnicas"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="result-line">
+    <h2 id="resultTitle">Todos os termos</h2>
+    <p id="resultHint">Toque em ★ para favoritar e no ícone de cópia para copiar sigla + definição.</p>
+  </div>
+  <div id="results"></div>
+  <div class="empty" id="emptyState" hidden>
+    <b>Nenhum termo encontrado</b>
+    Tente outra grafia, o termo em inglês ou limpe os filtros. A busca ignora acentos: “mare” encontra “maré”.
+    <div style="margin-top:14px"><button class="btn" id="resetFilters" type="button">Limpar busca e filtros</button></div>
+  </div>
+
+  <section class="info" aria-labelledby="infoTitle">
+    <h2 id="infoTitle">Como usar a bordo e em campo</h2>
+    <p>Digite parte da sigla, do nome em inglês ou uma palavra da definição — a busca é instantânea e ignora acentuação. Use a tecla <strong>/</strong> para saltar direto para a busca e <strong>Esc</strong> para limpar. Favorite com ★ os termos da sua campanha: a lista fica salva neste aparelho e funciona offline. O botão de cópia coloca “SIGLA — Termo: definição” na área de transferência, pronto para colar no relatório, no e-mail ou no WhatsApp.</p>
+    <h3>Instalar para usar offline</h3>
+    <p><strong>Android (Chrome/Edge):</strong> toque em “Instalar app” no topo ou no menu ⋮ → “Instalar aplicativo”. <strong>iPhone/iPad (Safari):</strong> toque em Compartilhar e depois em “Adicionar à Tela de Início”. Depois de instalado, o glossário abre sem internet — ideal para sala de survey, passadiço e campo. Se abriu o link pelo navegador interno do LinkedIn, toque em ••• e escolha “Abrir no navegador” antes de instalar.</p>
+    <h3>Cuidado com as pegadinhas</h3>
+    <p>A seção 21 reúne siglas com duplo sentido a bordo — MOB, Pitch, Draft, Line, Fix, Sounding, Trim e Heading mudam de significado conforme o contexto (segurança, navegação ou mobilização). Confira sempre a seção do termo antes de usar no relatório.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <div>
+      <strong>Glossário Técnico de Survey &amp; Operações Offshore</strong><br />
+      Desenvolvimento por Ernani dos Reis Vilela © 2026
+    </div>
+    <div>
+      Contato: <a href="https://wa.me/5535991595388" target="_blank" rel="noopener">WhatsApp (35) 99159-5388</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="installDialog" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <h2 id="dlgTitle">Instalar o glossário neste aparelho</h2>
+  <p>O glossário funciona como aplicativo (PWA): depois de instalado, abre da tela inicial e funciona 100% offline.</p>
+  <p><strong>Android — Chrome ou Edge</strong></p>
+  <ol>
+    <li>Toque no botão <strong>Instalar app</strong> no topo desta página, quando ele aparecer.</li>
+    <li>Ou abra o menu ⋮ do navegador e toque em <strong>Instalar aplicativo</strong> / <strong>Adicionar à tela inicial</strong>.</li>
+  </ol>
+  <p><strong>iPhone / iPad — Safari</strong></p>
+  <ol>
+    <li>Toque no ícone <strong>Compartilhar</strong> (barra inferior do Safari).</li>
+    <li>Toque em <strong>Adicionar à Tela de Início</strong> e confirme.</li>
+  </ol>
+  <p><strong>Computador — Chrome ou Edge</strong></p>
+  <ol>
+    <li>Clique no ícone de instalação na barra de endereços, ou no menu do navegador → <strong>Instalar Glossário…</strong></li>
+  </ol>
+  <p>Dica: se você abriu esta página pelo navegador interno do LinkedIn ou do WhatsApp, toque em ••• e escolha “Abrir no navegador” (Chrome ou Safari) — a instalação só aparece no navegador completo.</p>
+  <div style="margin-top:16px;text-align:right"><button class="btn primary" id="dlgClose" type="button">Entendi</button></div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ Categorias (21 seções) ============ */
+var CATS = [
+  "Navegação & Posicionamento",
+  "Comunicação Serial, Cabos & Redes",
+  "Sentenças e Protocolo NMEA",
+  "Sensores Acústicos & Geofísicos",
+  "Veículos, ROV / AUV & Operações",
+  "Construção Offshore, Metrologia & Alinhamento",
+  "Referência Geodésica & Formatos de Dados",
+  "Embarcação, Setores & Operação Náutica",
+  "Calibração, Offsets & Procedimentos Técnicos",
+  "Testes, Diagnósticos & Comissionamento",
+  "Dinâmica de Embarcação — 6 DoF & Deriva",
+  "Física Acústica & Qualidade do Sinal",
+  "Engenharia Subsea, Dutos & Estruturas",
+  "Ancoragem, Reboque & Apoio Marítimo",
+  "Metocean & Condições de Mar",
+  "Equipamentos de Convés, Guincho & Reboque",
+  "Processamento, QC & Anomalias de Dados",
+  "Segurança Offshore & Rotina de Embarque — HSE",
+  "Documentação, Auditoria & Regulação",
+  "Termos Gerais, Normas & Rotina de Campanha",
+  "Pegadinhas & Siglas de Duplo Sentido a Bordo"
+];
+/* ============ Base de termos: [sigla, termo em inglês, definição, nº da seção (0-20)] ============ */
+var DATA = [
+/* --- 1. Navegação & Posicionamento --- */
+["GNSS","Global Navigation Satellite System","Termo guarda-chuva para todas as constelações de posicionamento por satélite (GPS, GLONASS, Galileo, BeiDou). É a fonte primária de posição na maioria das operações de survey.",0],
+["GPS","Global Positioning System","Constelação de satélites dos EUA para posicionamento global. Na prática offshore, usa-se quase sempre com correções diferenciais (RTK, PPP) para sair do erro métrico do GPS autônomo.",0],
+["GLONASS","Global Navigation Satellite System (Rússia)","Constelação russa de navegação por satélite, equivalente ao GPS. Receptores multiconstelação combinam GPS + GLONASS para mais satélites visíveis e melhor geometria.",0],
+["RTK","Real-Time Kinematic","Técnica GNSS com correções em tempo real de uma base próxima, usando a fase da portadora. Entrega precisão centimétrica, mas depende de link de rádio ou internet e de baseline curta.",0],
+["PPP","Precise Point Positioning","Posicionamento GNSS preciso sem base local, usando órbitas e relógios precisos dos satélites transmitidos por satélite ou internet. Precisão centimétrica após convergência, útil longe da costa.",0],
+["PPK","Post-Processed Kinematic","Posicionamento cinemático processado depois da coleta, comparando dados do rover e da base gravados em campo. Alternativa ao RTK quando o link em tempo real falha.",0],
+["DP","Dynamic Positioning","Sistema que mantém a embarcação em posição e aproamento automaticamente usando propulsores e thrusters, alimentado por GNSS, gyro, MRU e sensores de vento. Essencial em operações com ROV e lançamento.",0],
+["IMU","Inertial Measurement Unit","Unidade que mede acelerações e velocidades angulares nos três eixos. É o coração dos sensores de movimento (MRU, INS e AHRS) usados para compensar o movimento da embarcação.",0],
+["INS","Inertial Navigation System","Sistema que integra IMU com GNSS para entregar posição, velocidade e atitude contínuas, mantendo a solução mesmo em curtas perdas de sinal GNSS.",0],
+["MRU","Motion Reference Unit","Sensor de movimento que mede heave, roll e pitch da embarcação para compensar os dados do ecobatímetro e do posicionamento. Sem MRU calibrado, a batimetria sai ondulada.",0],
+["USBL","Ultra-Short Baseline","Sistema acústico que posiciona transponders submersos (ROV, towfish, beacons) medindo ângulo e distância a partir de um transdutor no casco. Exige calibração de alinhamento (USBL Cal) bem-feita.",0],
+["SBL","Short Baseline","Posicionamento acústico com transdutores separados por poucos metros no casco da embarcação. Precisão intermediária entre USBL e LBL, hoje pouco usado em survey moderno.",0],
+["LBL","Long Baseline","Posicionamento acústico por distância a uma rede de transponders fixos no fundo (LBL array), calibrada em box-in. É o método mais preciso para construção subsea e metrologia.",0],
+["DVL","Doppler Velocity Log","Sensor que mede a velocidade da embarcação ou do veículo sobre o fundo (ou na água) pelo efeito Doppler. Fundamental para navegação de AUV e ROV quando não há GNSS submerso.",0],
+["HiPAP","High Precision Acoustic Positioning","Linha de sistemas USBL/LBL da Kongsberg, padrão em embarcações DP de construção e survey. Opera junto ao sistema APOS no passadiço/sala de survey.",0],
+["HPR","Hydroacoustic Position Reference","Referência de posição hidroacústica: nome genérico (e linha histórica Simrad/Kongsberg) dos sistemas acústicos USBL/LBL usados como referência para o DP.",0],
+["APOS","Acoustic Positioning Operator Station","Estação do operador do sistema de posicionamento acústico HiPAP/HPR. É onde se configuram transponders, canais acústicos e se acompanha a posição dos alvos submersos.",0],
+["AHRS","Attitude and Heading Reference System","Sistema que fornece aproamento (heading), roll e pitch combinando IMU, bússola e algoritmos de fusão. Versão simplificada do INS, sem posição.",0],
+["PPS","Pulse Per Second","Pulso elétrico de 1 Hz sincronizado ao tempo GNSS, usado para sincronizar relógios e carimbar o instante exato das medições (time tagging) de sensores como MBES e LiDAR.",0],
+["RTCM","Radio Technical Commission for Maritime Services","Formato padrão das mensagens de correção diferencial GNSS (RTK/DPGS) transmitidas da base para o rover. Versões comuns: RTCM 2.x e 3.x.",0],
+["NTRIP","Networked Transport of RTCM via Internet Protocol","Protocolo que entrega correções RTCM pela internet (rede móvel ou Starlink) a partir de um caster. É o caminho usual do RTK em terra e perto da costa.",0],
+["SBAS","Satellite-Based Augmentation System","Sistema de aumentação por satélite geoestacionário (WAAS, EGNOS, MSAS) que melhora a precisão do GNSS autônomo para a casa de 1 m. Não substitui RTK em survey de precisão.",0],
+/* --- 2. Comunicação Serial, Cabos & Redes --- */
+["RS-232","Recommended Standard 232","Padrão clássico de comunicação serial ponto a ponto, comum em GPS, gyro e sensores antigos. Alcance curto (cerca de 15 m) e um único equipamento por porta.",1],
+["RS-422","Recommended Standard 422","Serial diferencial ponto a ponto, mais imune a ruído e com alcance maior que o RS-232 (até cerca de 1.200 m). Muito usado para distribuir NMEA a vários equipamentos via splitters.",1],
+["RS-485","Recommended Standard 485","Serial diferencial multiponto: vários equipamentos no mesmo par de fios. Usado em redes de sensores e telemetria industrial a bordo.",1],
+["TX","Transmit","Pino/linha de transmissão de dados seriais: por onde o equipamento envia. Liga-se sempre ao RX do outro lado — TX com TX não conversa.",1],
+["RX","Receive","Pino/linha de recepção de dados seriais: por onde o equipamento recebe. Na depuração serial, conferir TX→RX cruzado e GND comum resolve a maioria dos problemas.",1],
+["GND","Ground","Referência de terra/sinal (0 V) da ligação serial. Sem o GND ligado entre os dois equipamentos, a comunicação serial fica instável ou simplesmente não funciona.",1],
+["RTS","Request To Send","Sinal de controle de fluxo (handshake) do RS-232: o equipamento avisa que quer transmitir. Em survey, na maioria das ligações 4800 bps ele é ignorado ou ligado em loop.",1],
+["CTS","Clear To Send","Resposta ao RTS no handshake RS-232: libera o outro lado para transmitir. Junto com RTS, forma o controle de fluxo por hardware.",1],
+["DB9","D-Subminiature 9 pins","Conector serial clássico de 9 pinos (pino 2 = RX, 3 = TX, 5 = GND no padrão PC). Ainda onipresente em conversores USB-serial e equipamentos de survey.",1],
+["RJ45","Registered Jack 45","Conector padrão de rede Ethernet (8 pinos). A bordo, interliga computadores de aquisição, switches, MRU, MBES e sistemas de posicionamento.",1],
+["M12","M12 circular connector","Conector circular rosqueável de 12 mm, vedado (IP67), padrão em sensores industriais e de convés expostos a água e vibração.",1],
+["BNC","Bayonet Neill–Concelman","Conector coaxial de baioneta usado para PPS, sinais de vídeo, frequencímetros e antenas. Trava com um quarto de volta.",1],
+["T568A","TIA/EIA 568A pinout","Um dos dois padrões de crimpagem do cabo de rede RJ45 (ordem de cores dos pares). Misturar A numa ponta e B na outra cria um cabo crossover.",1],
+["T568B","TIA/EIA 568B pinout","Padrão de crimpagem RJ45 mais comum no Brasil e em redes corporativas. O importante a bordo é usar o mesmo padrão nas duas pontas do cabo direto.",1],
+["TCP","Transmission Control Protocol","Protocolo de transporte com confirmação de entrega e ordenação dos pacotes. Usado quando nenhum dado pode se perder (arquivos, comandos, telemetria crítica).",1],
+["UDP","User Datagram Protocol","Protocolo de transporte sem confirmação: rápido, mas pacotes podem se perder. Preferido para streaming em tempo real de posição, atitude e dados de sonar, onde o dado novo vale mais que o perdido.",1],
+["IP","Internet Protocol (address)","Protocolo e endereço que identificam cada equipamento na rede (ex.: 192.168.0.10). Conflito de IP duplicado é causa clássica de sensor que some da rede.",1],
+["DHCP","Dynamic Host Configuration Protocol","Serviço que distribui endereços IP automaticamente na rede. Em rede de survey, prefere-se IP fixo nos sensores para o software de aquisição nunca perder o equipamento.",1],
+["APIPA","Automatic Private IP Addressing","Endereçamento automático 169.254.x.x que o Windows assume quando não encontra servidor DHCP. Se um sensor aparece com IP 169.254, a rede ou o cabo estão com problema.",1],
+["MAC","Media Access Control address","Endereço físico único da placa de rede de cada equipamento. Usado para reservas de IP, diagnóstico e identificação em switches gerenciáveis.",1],
+["VLAN","Virtual Local Area Network","Rede lógica separada dentro do mesmo switch físico. A bordo, separa rede de survey, rede DP, CCTV e rede administrativa por segurança e desempenho.",1],
+["NTP","Network Time Protocol","Protocolo que sincroniza os relógios dos computadores pela rede. Em survey, todos os PCs de aquisição devem estar no mesmo tempo (idealmente UTC) para os dados casarem.",1],
+["PTP","Precision Time Protocol (IEEE 1588)","Sincronização de relógio pela rede com precisão de microssegundos, superior ao NTP. Usado com PPS para carimbo de tempo preciso em MBES, LiDAR e câmeras.",1],
+["KVM","Keyboard, Video and Mouse (switch)","Chaveador que permite controlar vários computadores com um único teclado, monitor e mouse. Comum nos racks da sala de survey.",1],
+["VNC","Virtual Network Computing","Acesso remoto à tela de outro computador da rede. Útil para acompanhar o PC de aquisição do passadiço ou do escritório sem ir até o rack.",1],
+["CR","Carriage Return (\\r, 0x0D)","Caractere de controle que retorna o cursor ao início da linha. Nas sentenças NMEA, cada sentença termina com CR seguido de LF.",1],
+["LF","Line Feed (\\n, 0x0A)","Caractere de controle de nova linha. O par CR/LF encerra cada sentença NMEA 0183; software mal configurado que espera só LF (ou só CR) pode não quebrar as sentenças.",1],
+["XOR","Exclusive OR","Operação lógica bit a bit usada no cálculo do checksum NMEA: faz-se XOR de todos os caracteres entre $ e * para gerar os dois dígitos de verificação.",1],
+["ASCII","American Standard Code for Information Interchange","Tabela de códigos de caracteres (letras, dígitos e controles) usada nas sentenças NMEA e na maioria das interfaces seriais de texto.",1],
+["Moxa","Moxa (fabricante de conversores)","Fabricante referência em conversores serial-Ethernet e USB-serial usados a bordo. Quando um serial some, conferir driver e mapeamento de porta do Moxa é o primeiro passo.",1],
+/* --- 3. Sentenças e Protocolo NMEA --- */
+["NMEA 0183","National Marine Electronics Association 0183","Padrão de sentenças seriais ASCII ($--GGA,...*hh) que interliga GPS, gyro, ecossonda e demais sensores náuticos. Baud rate clássico: 4800 bps.",2],
+["NMEA 2000","National Marine Electronics Association 2000","Rede náutica baseada em CAN bus (N2K) que interliga sensores e displays modernos com conectores padronizados e alimentação no próprio barramento.",2],
+["GGA","Global Positioning System Fix Data","Sentença NMEA mais importante do survey: traz hora UTC, latitude, longitude, qualidade do fix, número de satélites, HDOP e altitude. Se a GGA para, para tudo.",2],
+["ZDA","Time & Date","Sentença NMEA com hora e data UTC completas. Usada para sincronizar o relógio do software de aquisição com o tempo GNSS.",2],
+["VTG","Track Made Good and Ground Speed","Sentença com rumo sobre o fundo (COG) e velocidade sobre o fundo (SOG) calculados pelo GNSS.",2],
+["GST","GNSS Pseudorange Error Statistics","Sentença com as estatísticas de erro do posicionamento GNSS (desvios de latitude, longitude e altitude), útil para QC da qualidade do fix.",2],
+["DBT","Depth Below Transducer","Sentença NMEA com a profundidade abaixo do transdutor, em pés, metros e braças. Saída típica de ecossondas simples e do SBES.",2],
+["DPT","Depth","Sentença de profundidade com o offset do transdutor em relação à linha d'água ou à quilha, permitindo profundidade já referida à superfície.",2],
+["HDT","Heading – True","Sentença com o aproamento verdadeiro (heading) da embarcação, vinda da gyro ou do GNSS compass. Essencial para orientar MBES, USBL e DP.",2],
+["ROT","Rate of Turn","Sentença com a razão de guinada da embarcação (graus por minuto), vinda da gyro. Sinal negativo indica guinada para bombordo, por convenção da sentença.",2],
+["RMC","Recommended Minimum Specific GNSS Data","Sentença mínima recomendada: hora, status do fix, posição, SOG, COG e data. Muito usada por plotters e softwares de navegação.",2],
+["GSA","GNSS DOP and Active Satellites","Sentença que lista os satélites usados na solução e os valores de PDOP, HDOP e VDOP. Ajuda a diagnosticar geometria ruim de satélites.",2],
+["GSV","GNSS Satellites in View","Sentença que lista todos os satélites visíveis com elevação, azimute e relação sinal/ruído. É o raio-X da recepção GNSS.",2],
+["VHW","Water Speed and Heading","Sentença com velocidade na água (STW) e aproamento, vinda do speed log. Combinada com a VTG, permite estimar a corrente.",2],
+["HDOP","Horizontal Dilution of Precision","Medida da qualidade geométrica dos satélites no plano horizontal: quanto menor, melhor a posição. Em survey, HDOP acima de 2 já merece atenção.",2],
+["PDOP","Position Dilution of Precision","Qualidade geométrica 3D da constelação (combina HDOP e VDOP). PDOP alto = posição ruim, mesmo com muitos satélites visíveis.",2],
+["Checksum","Checksum (NMEA)","Dois dígitos hexadecimais após o * no fim da sentença NMEA, calculados por XOR dos caracteres. Sentença com checksum inválido é descartada pelo software — sintoma clássico de ruído ou baud rate errado.",2],
+["NMEA","National Marine Electronics Association","Associação que publica os padrões 0183 e 2000 de interligação de eletrônica náutica. Falar a sentença NMEA é falar a língua franca dos sensores a bordo.",2],
+/* --- 4. Sensores Acústicos & Geofísicos --- */
+["MBES","Multibeam Echosounder","Ecobatímetro multifeixe: emite leque de feixes acústicos e mede centenas de profundidades por ping, gerando o modelo 3D do fundo. É o sensor central da batimetria moderna (IHO S-44).",3],
+["SBES","Singlebeam Echosounder","Ecobatímetro de feixe único: mede uma profundidade por vez sob a quilha. Simples e robusto, usado em levantamentos expeditos, canais e como apoio ao MBES.",3],
+["SSS","Side Scan Sonar","Sonar de varredura lateral rebocado (towfish) ou fixo que gera imagem acústica do fundo, excelente para achar destroços, dutos, âncoras e feições. Não mede profundidade precisa — mostra textura e sombra.",3],
+["SBP","Sub-Bottom Profiler","Perfilador sísmico de baixa frequência que penetra o sedimento e imageia as camadas abaixo do fundo. Usado em geotecnia, rotas de cabo/duto e arqueologia submersa.",3],
+["CTD","Conductivity, Temperature, Depth","Sensor que mede condutividade, temperatura e pressão/profundidade da coluna d'água. Dele se calcula o perfil de velocidade do som usado para corrigir o MBES.",3],
+["SVP","Sound Velocity Profiler","Perfilador que mede diretamente a velocidade do som ao longo da coluna d'água. O perfil de SVP errado curva os feixes externos do MBES (smile/frown).",3],
+["SVS","Sound Velocity Sensor","Sensor de velocidade do som instalado junto ao transdutor do MBES, medindo a velocidade na face do sonar para o beam steering correto em tempo real.",3],
+["ADCP","Acoustic Doppler Current Profiler","Perfilador acústico de correntes por efeito Doppler: mede velocidade e direção da corrente em camadas da coluna d'água. Base dos estudos metocean e de apoio a operações.",3],
+["MAG","Magnetometer","Magnetômetro rebocado que mede anomalias do campo magnético para localizar objetos ferrosos enterrados ou no fundo: dutos, âncoras, minas e UXO.",3],
+["UXO","Unexploded Ordnance","Munição não detonada (bombas, minas, projéteis) no fundo do mar. Levantamentos com MAG e SSS antes de ancoragem, dragagem ou instalação avaliam o risco de UXO na área.",3],
+["SAS","Synthetic Aperture Sonar","Sonar de abertura sintética que combina vários pings ao longo da trajetória para gerar imagens de altíssima resolução do fundo, típico de AUVs de inspeção e caça-minas.",3],
+["FLS","Forward Looking Sonar","Sonar de imageamento frontal instalado em ROV/AUV para navegação e desvio de obstáculos em tempo real, onde a câmera não enxerga por turbidez.",3],
+["LiDAR","Light Detection and Ranging","Sensor laser que mede distâncias por tempo de voo da luz. Em survey, aparece em levantamentos topo-batimétricos costeiros e em scanners de estruturas e convés.",3]
+,
+/* --- 5. Veículos, ROV / AUV & Operações --- */
+["ROV","Remotely Operated Vehicle","Veículo submarino operado remotamente por cabo umbilical, com câmeras, sonares, manipuladores e sensores. Ferramenta central de inspeção e intervenção subsea.",4],
+["AUV","Autonomous Underwater Vehicle","Veículo submarino autônomo que cumpre missão pré-programada sem cabo, navegando por INS, DVL e USBL/LBL. Ideal para levantamentos longos de SSS, MBES e SAS.",4],
+["USV","Uncrewed Surface Vehicle","Embarcação de superfície não tripulada, operada remotamente ou autônoma, usada para batimetria em águas rasas e áreas de risco.",4],
+["ASV","Autonomous Surface Vehicle","Sinônimo de USV: veículo de superfície autônomo. Leva MBES, SVP e GNSS em missões de levantamento sem tripulação embarcada.",4],
+["OCROV","Observation Class ROV","Classe de ROV pequeno, só de observação, com câmeras e sensores leves. Usado em inspeções visuais rápidas (GVI) e apoio a mergulho.",4],
+["MSROV","Medium Survey ROV","ROV de classe média voltado a survey, com skids de sensores (MBES, SSS, SBP) e capacidade de levantamento geofísico de precisão.",4],
+["WCROV","Work Class ROV","ROV de trabalho pesado, com manipuladores de 5 e 7 funções, ferramentas hidráulicas e capacidade de intervenção em equipamentos subsea.",4],
+["TMS","Tether Management System","Sistema (gaiola/jaula) que desce junto com o ROV e gerencia o tether, protegendo o umbilical principal e dando folga de trabalho ao veículo.",4],
+["LARS","Launch and Recovery System","Sistema de lançamento e recolhimento do ROV/AUV: A-frame, guincho do umbilical e moonpool ou over-the-side. É onde acontecem muitos dos incidentes de convés — atenção redobrada.",4],
+["IMCA","International Marine Contractors Association","Associação internacional que publica diretrizes de segurança e operação para ROV, mergulho e embarcações offshore. Suas auditorias (eCMID) são referência de mercado.",4],
+["HAT","Harbour Acceptance Test","Teste de aceitação no porto, antes da mobilização, verificando se o sistema funciona conforme o contratado em condições controladas.",4],
+["FAT","Factory Acceptance Test","Teste de aceitação na fábrica do fornecedor, antes do embarque do equipamento. O que não passa no FAT vira problema a bordo.",4],
+["SAT","Site Acceptance Test","Teste de aceitação no local de uso (a bordo ou no site), confirmando o sistema instalado e integrado. Fecha a sequência FAT → HAT → SAT.",4],
+["TDM","Touch Down Monitoring","Monitoramento do ponto de toque do duto/cabo no fundo durante o lançamento, com ROV acompanhando o TDP em tempo real.",4],
+["CP","Cathodic Protection","Proteção catódica contra corrosão de estruturas e dutos submersos, medida em inspeções com sonda de CP no ROV (potencial em mV).",4],
+["GVI","General Visual Inspection","Inspeção visual geral: o ROV percorre a estrutura/duto registrando vídeo do estado geral, sem limpeza nem medições detalhadas.",4],
+["CVI","Close Visual Inspection","Inspeção visual aproximada, com limpeza localizada e câmera próxima da feição, para detalhar anomalias encontradas na GVI.",4],
+["FMD","Flooded Member Detection","Detecção de membro inundado em jackets: verifica por ultrassom ou gama se um tubo estrutural está alagado, indicando trinca ou furo.",4],
+["NDT","Non-Destructive Testing","Ensaios não destrutivos (ultrassom, partículas magnéticas, ACFM) para avaliar integridade sem danificar a peça. Em português, END.",4],
+["END","Ensaios Não Destrutivos","Versão em português de NDT: conjunto de ensaios de integridade que não destroem o componente ensaiado.",4],
+["SIMOPS","Simultaneous Operations","Operações simultâneas na mesma área (ex.: ROV + guindaste + outra embarcação) que exigem plano específico, matriz de risco e comunicação reforçada.",4],
+/* --- 6. Construção Offshore, Metrologia & Alinhamento --- */
+["KP","Kilometre Point","Ponto quilométrico ao longo da rota de um duto ou cabo: o KP 12,4 fica a 12,4 km do início da rota. É a referência universal de localização em pipeline survey.",5],
+["DCC","Dimensional Control Check","Verificação dimensional de estruturas e spools por topografia de precisão, garantindo que as interfaces fechem na instalação subsea.",5],
+["DOL","Depth of Lowering","Profundidade de enterramento/abaixamento do duto em relação ao fundo natural, medida no levantamento as-laid/as-trenched.",5],
+["CRP","Common Reference Point","Ponto de referência comum da embarcação (geralmente na interseção dos eixos) ao qual todos os offsets de sensores são referidos.",5],
+["CoG","Centre of Gravity","Centro de gravidade da embarcação ou da carga içada. Entra nos cálculos de estabilidade, içamento e offsets de posicionamento.",5],
+["PLEM","Pipeline End Manifold","Manifold no fim de uma linha de dutos, concentrando válvulas e conexões para os jumpers que ligam aos poços/ANM.",5],
+["PLET","Pipeline End Termination","Estrutura de terminação de duto rígido, com conector para jumper e fundação própria. Par do PLEM no fim das flowlines.",5],
+["UTA","Umbilical Termination Assembly","Caixa de terminação do umbilical subsea, onde os tubos hidráulicos, cabos elétricos e fibras são distribuídos para os equipamentos.",5],
+["TDP","Touch Down Point","Ponto onde o duto, cabo ou riser em lançamento toca o fundo do mar. Monitorado continuamente pelo ROV durante a instalação (TDM).",5],
+["DoC","Depth of Cover","Profundidade de cobertura: espessura de solo/rocha acima do topo do duto enterrado. Requisito de projeto verificado no levantamento as-trenched.",5],
+["DoL","Depth of Lowering","Ver DOL: profundidade de abaixamento do duto abaixo do leito natural, medida do topo do tubo ao fundo original.",5],
+["LBL Array","Long Baseline Array","Rede de transponders LBL instalada e calibrada no fundo ao redor da área de trabalho, base do posicionamento acústico de precisão para construção e metrologia.",5],
+["SLAM","Simultaneous Localization and Mapping","Localização e mapeamento simultâneos: técnica que constrói o mapa do ambiente enquanto estima a própria posição, usada em AUVs e inspeções internas.",5],
+["RTR","Ready To Run / Reel... (contexto)","Em operações de lançamento, abreviação usada em checklists de prontidão do sistema (ready to run). Confira sempre o significado no procedimento da campanha — siglas curtas mudam por empresa.",5],
+["As-Built","As-Built (como construído)","Documentação e levantamento do que foi efetivamente instalado, nas posições reais finais. É o desenho que vale para operação e manutenção futuras.",5],
+/* --- 7. Referência Geodésica & Formatos de Dados --- */
+["WGS84","World Geodetic System 1984","Sistema geodésico global e datum padrão do GPS/GNSS. Coordenadas de survey devem sempre declarar o datum — posição sem datum é chute.",6],
+["SAD69","South American Datum 1969","Datum geodésico clássico da América do Sul, ainda presente em cartas e bases antigas brasileiras. Difere do SIRGAS2000 em dezenas a centenas de metros.",6],
+["SIRGAS2000","Sistema de Referência Geocêntrico para as Américas 2000","Datum geodésico oficial do Brasil, compatível com GNSS. É a referência padrão para levantamentos atuais em território brasileiro.",6],
+["UTM","Universal Transverse Mercator","Projeção cartográfica que divide o globo em fusos de 6°. Coordenadas em metros (E, N) por fuso e hemisfério — ex.: fuso 23S no Rio de Janeiro.",6],
+["EPSG","European Petroleum Survey Group (registry)","Registro internacional de códigos de sistemas de coordenadas: cada CRS tem um código EPSG (ex.: 4326 = WGS84 geográfico, 31983 = SIRGAS2000 UTM 23S).",6],
+["CRS","Coordinate Reference System","Sistema de referência de coordenadas completo (datum + projeção + unidades). Todo dado espacial deve carregar seu CRS declarado.",6],
+["DD","Decimal Degrees","Formato de coordenada em graus decimais (ex.: -22,9035°). Padrão de troca entre softwares GIS e de survey.",6],
+["DMM","Degrees and Decimal Minutes","Formato graus + minutos decimais (ex.: 22° 54,210' S), muito usado em navegação e nos displays de GPS náuticos.",6],
+["DMS","Degrees, Minutes, Seconds","Formato graus, minutos e segundos (ex.: 22° 54' 12,6'' S). Comum em documentos antigos e marcos geodésicos.",6],
+["LAT","Lowest Astronomical Tide","Maré astronômica mais baixa: datum de redução clássico das cartas náuticas, próximo ao nível mínimo que a maré atinge.",6],
+["MSL","Mean Sea Level","Nível médio do mar, calculado por longas séries de marégrafo. Referência vertical comum em engenharia costeira e datum de altitudes em alguns projetos.",6],
+["TPU","Total Propagated Uncertainty","Incerteza total propagada de uma sondagem, combinando erros de posição, movimento, SVP e maré. É o coração do QC batimétrico moderno e do padrão CUBE.",6],
+["DTM","Digital Terrain Model","Modelo digital de terreno: superfície do fundo (ou do terreno) sem objetos acima dela. Em português, MDT.",6],
+["MDT","Modelo Digital de Terreno","Versão em português de DTM: grade ou TIN que representa a superfície do fundo marinho a partir das sondagens processadas.",6],
+["IHO S-44","IHO Standards for Hydrographic Surveys","Norma da Organização Hidrográfica Internacional que define ordens de levantamento (Especial, 1a, 1b, 2) e suas incertezas máximas de posição e profundidade.",6],
+["S-57","IHO S-57 ENC Standard","Padrão da IHO para cartas náuticas eletrônicas (ENC) usado nos ECDIS. Está sendo sucedido pela família S-100.",6],
+["S-100","IHO S-100 Framework","Estrutura moderna da IHO para dados hidrográficos (cartas, batimetria S-102, correntes S-111), base da próxima geração de produtos náuticos digitais.",6],
+["GeoTIFF","Georeferenced TIFF","Imagem raster (ex.: backscatter, ortofoto, grade batimétrica) com georreferenciamento embutido no próprio arquivo TIFF.",6],
+["XTF","eXtended Triton Format","Formato de arquivo de dados de sonar (SSS, SBP, batimetria) criado pela Triton, amplamente aceito por softwares de processamento geofísico.",6],
+["BAG","Bathymetric Attributed Grid","Formato aberto (IHO/NOAA) de grade batimétrica com incerteza por célula, baseado em HDF5. Padrão para entrega de batimetria com TPU.",6],
+["SEG-Y","SEG-Y Seismic Format","Formato padrão da indústria sísmica para dados de reflexão (SBP e sísmica), definido pela Society of Exploration Geophysicists.",6],
+["LAS","LASer File Format","Formato padrão de nuvem de pontos LiDAR (ASPRS), com posição, intensidade e classificação de cada retorno.",6],
+["LAZ","Compressed LAS","Versão comprimida do LAS, sem perdas, muito menor em disco. Padrão de fato para arquivar nuvens de pontos LiDAR.",6],
+["DXF","Drawing Exchange Format","Formato de intercâmbio de desenhos CAD (Autodesk), usado para trocar rotas, estruturas e plantas entre survey e engenharia.",6],
+["DWG","Drawing (AutoCAD)","Formato nativo de desenho do AutoCAD. As-Builts e plantas de rota circulam em DWG acompanhados do levantamento de survey.",6],
+/* --- 8. Embarcação, Setores & Operação Náutica --- */
+["ETA","Estimated Time of Arrival","Hora estimada de chegada da embarcação ao destino ou à área de operação. Alimenta o planejamento de campanha e o DPR.",7],
+["ETD","Estimated Time of Departure","Hora estimada de partida/saída do porto ou da área. Par do ETA no planejamento náutico.",7],
+["ETS","Estimated Time of Sailing","Hora estimada de desatracação/zarpar, usada em programação portuária. Na prática, costuma ser tratada como sinônimo operacional de ETD.",7],
+["Shutdown","Shutdown (parada)","Parada programada ou de emergência de um sistema, planta ou operação. Em survey, shutdown do sensor no meio da linha significa linha perdida.",7],
+["ESD","Emergency Shutdown","Parada de emergência: sistema que leva a planta/embarcação a um estado seguro ao detectar condição perigosa ou por acionamento manual.",7],
+["WOW","Waiting on Weather","Aguardando tempo: período em que a operação está parada por condições meteoceanográficas acima do limite operacional. Vai para o DPR como tempo improdutivo por clima.",7],
+["Downtime","Downtime (tempo parado)","Tempo total em que o sistema/embarcação está indisponível (quebra, manutenção, espera). Métrica central de eficiência da campanha.",7],
+["MOB (Mobilização)","Mobilization","Neste contexto, MOB é mobilização: instalação e teste de todos os equipamentos de survey a bordo antes do início da campanha. Não confundir com Man Overboard (seção 21).",7],
+["DEMOB","Demobilization","Desmobilização: retirada dos equipamentos, desinstalação e devolução da embarcação ao fim da campanha, com inventário e packing list.",7],
+["POB","Persons On Board","Total de pessoas a bordo. Número crítico para segurança, muster e planejamento de acomodações e botes salva-vidas.",7],
+["BB","Bombordo / Port","Lado esquerdo da embarcação olhando para a proa (bombordo), associado à luz vermelha de navegação. Em inglês, Port.",7],
+["Port","Port Side","Nome em inglês de bombordo: lado esquerdo do navio voltado para a proa. Offsets de sensores a bombordo são negativos em muitos sistemas (convenção a confirmar).",7],
+["BE","Boreste / Starboard","Lado direito da embarcação olhando para a proa (boreste, antigamente estibordo), associado à luz verde. Em inglês, Starboard (Stbd).",7],
+["Stbd","Starboard","Abreviação de starboard: boreste, lado direito do navio. Aparece em desenhos de offset, diários e displays como Stbd.",7],
+["Proa","Bow","Parte dianteira da embarcação (bow). Referência de direção: a vante fica para a proa, a ré para a popa.",7],
+["Bow","Bow (proa)","Termo em inglês para proa, a extremidade dianteira do casco. Sensores over-the-side costumam ser lançados próximos à meia-nau, não na proa.",7],
+["Popa","Stern","Parte traseira da embarcação (stern), onde normalmente ficam A-frame, guinchos e a área de lançamento de ROV/towfish.",7],
+["Stern","Stern (popa)","Termo em inglês para popa. Linhas de survey com towfish são lançadas pela popa (stern deployment).",7],
+["Passadiço","Bridge","Ponte de comando da embarcação, onde ficam capitão, DP e as referências de navegação. Em inglês, bridge.",7],
+["Sala Survey","Survey Room / Online Room","Sala onde ficam os computadores de aquisição e o surveyor online, com monitores de navegação, MBES e posicionamento. Coração técnico da operação.",7],
+["Praça de Máquinas","Engine Room","Compartimento das máquinas e propulsão. Fonte de vibração e ruído elétrico — cabos de survey devem passar longe de suas fontes de interferência.",7],
+["Convés","Deck","Piso externo de trabalho da embarcação (deck), onde ficam A-frame, guinchos, contêineres de survey e áreas de lançamento.",7],
+["Longarina","Stringer / Keelson structure","Elemento estrutural longitudinal do casco que reforça o fundo. Relevante em instalações e soldas de suportes e moonpools improvisados.",7],
+["Moonpool","Moonpool","Abertura no casco, no centro da embarcação, por onde se lançam sensores, ROV e transdutores protegidos do estado de mar. Reduz movimento relativo na descida.",7],
+["Over-the-Side","Over-the-Side (OTS)","Lançamento de equipamento pela borda da embarcação (pau de carga, davit ou manualmente), em vez de moonpool ou popa. Exige atenção a cabo, balanço e distância do casco.",7],
+["Quilha","Keel","Peça estrutural central do fundo do casco e referência vertical: profundidades e offsets verticais costumam ser medidos em relação à quilha ou à linha d'água.",7],
+["Calado","Draft","Distância vertical da linha d'água à parte mais baixa do casco (quilha). Determina onde a embarcação pode navegar e entra no cálculo da profundidade reduzida.",7],
+["Borda-Livre","Freeboard","Distância vertical da linha d'água ao convés principal. Indica reserva de flutuabilidade e limita operação em mar grosso.",7],
+["AIS","Automatic Identification System","Sistema que transmite posição, rumo, velocidade e identificação da embarcação por VHF, visível a outros navios e estações costeiras. Obrigatório para a maioria das embarcações.",7],
+["VHF","Very High Frequency","Faixa de rádio 30–300 MHz; a bordo, o rádio VHF marítimo (canal 16 de emergência e canais de trabalho) é a comunicação padrão navio-navio e navio-terra.",7],
+["UHF","Ultra High Frequency","Faixa de rádio 300 MHz–3 GHz, usada a bordo em rádios portáteis internos, links de dados curtos e comunicação de convés/ROV.",7],
+/* --- 9. Calibração, Offsets & Procedimentos Técnicos --- */
+["Bar Check","Bar Check","Verificação da ecossonda com placa/barra metálica descida a profundidades conhecidas sob o transdutor. Confirma leitura de profundidade e acerto do SVS antes do levantamento.",8],
+["Calibração","Calibration","Comparação de um sensor contra um padrão conhecido e ajuste dos desvios. Todo sensor de survey embarca com certificado de calibração válido (ver seção 19).",8],
+["Offset","Offset (deslocamento)","Distância medida (X, Y, Z) entre o ponto de referência da embarcação (CRP) e cada sensor/antena. Offset errado de 10 cm é erro de 10 cm em tudo — meça duas vezes.",8],
+["Lever Arm","Lever Arm (braço de alavanca)","Vetor de offset entre a IMU/MRU e o sensor (MBES, antena GNSS). Com roll e pitch, o lever arm errado projeta erro direto na posição da sondagem.",8],
+["Patch Test","Patch Test","Calibração do MBES em campo para determinar os desalinhamentos angulares (roll, pitch e yaw) entre transdutor e MRU, usando linhas recíprocas sobre fundo plano e feição.",8],
+["Gyro Cal","Gyro Calibration","Verificação/calibração da bússola giroscópica contra aproamentos conhecidos (azimutes, GNSS compass ou alinhamentos em terra), eliminando erro sistemático de heading.",8],
+["USBL Cal","USBL Calibration","Calibração do sistema USBL para determinar os desalinhamentos do transdutor em relação a gyro e MRU. Inclui os procedimentos de Spin e Box-in.",8],
+["Spin Test","USBL Spin Test","Parte da calibração USBL: a embarcação gira em torno de um transponder fixo no fundo para resolver os erros de alinhamento em heading do transdutor.",8],
+["Box-in","Box-in (LBL/USBL)","Procedimento em que a embarcação navega em um quadrado ao redor do transponder/array medindo distâncias, para calibrar a rede LBL ou verificar o USBL.",8],
+["Latency","Latency (atraso)","Atraso entre o instante real da medição e o carimbo de tempo registrado. Latency de posição ou de atitude projeta erro ao longo da linha proporcional à velocidade.",8],
+["Boresight","Boresight Alignment","Alinhamento angular entre o eixo de medição de um sensor (LiDAR, câmera, MBES) e a IMU de referência. Determinado em calibração dedicada (boresight calibration).",8],
+["Squat","Squat (afundamento dinâmico)","Afundamento e trim dinâmico da embarcação ao navegar em águas rasas, por efeito hidrodinâmico. Altera o calado efetivo e deve entrar na redução das sondagens.",8],
+["Marégrafo","Tide Gauge","Equipamento que registra o nível do mar (maré) ao longo do tempo. Seus dados reduzem as sondagens ao datum de redução do projeto.",8],
+["SVP Cast","Sound Velocity Profile Cast","Lançamento (cast) do SVP ou CTD para medir o perfil de velocidade do som da coluna d'água antes e durante o levantamento multibeam.",8],
+["DimCon","Dimensional Control","Controle dimensional: levantamento topográfico de precisão de estruturas, spools e interfaces, com relatório de desvios (DCC). Base da metrologia offshore.",8],
+/* --- 10. Testes, Diagnósticos & Comissionamento --- */
+["Loopback Test","Loopback Test","Teste em que a saída (TX) é ligada de volta à entrada (RX) do mesmo equipamento/porta para provar que ele transmite e recebe. Isola se a falha está no equipamento ou no cabo/sensor.",9],
+["Megger","Megger / Insulation Resistance Test","Megôhmetro: instrumento que injeta tensão (250–1000 V) e mede a resistência de isolação de cabos e umbilicais. A megagem detecta cabo esmagado, molhado ou com isolação degradada.",9],
+["Continuidade","Continuity Test","Teste básico com multímetro que confirma se há caminho elétrico contínuo ponta a ponta em cada condutor, e se não há curto entre condutores.",9],
+["OTDR","Optical Time-Domain Reflectometer","Instrumento que localiza quebras, emendas e perdas em fibra óptica pela reflexão de pulsos de luz. Essencial para diagnosticar umbilicais e cabos com fibra.",9],
+["TDR","Time-Domain Reflectometer","Equivalente elétrico do OTDR: localiza quebras e curtos em cabos coaxiais/condutores pela reflexão de um pulso, indicando a distância até a falha.",9],
+["Ping Test","Ping Test (ICMP)","Teste de rede que envia pacotes ICMP a um IP e mede resposta e tempo. Primeiro diagnóstico de qualquer sensor Ethernet que some da rede de aquisição.",9],
+["Burn-in Test","Burn-in Test","Operação prolongada do equipamento em bancada/convés antes da mobilização para provocar falhas precoces em ambiente controlado, não no meio da campanha.",9],
+["Wet Test","Wet Test","Teste do equipamento na água (tanque, porto ou mar) antes da operação, verificando conectores, vedação e funcionamento real dos sensores.",9],
+["Dunk Test","Dunk Test","Imersão rápida e controlada de um sensor/transponder para confirmar que liga, comunica e não vaza, antes do lançamento operacional.",9],
+["Pinout Check","Pinout Check","Conferência da pinagem de um conector/cabo contra o desenho: qual pino é TX, RX, GND, alimentação. Metade dos problemas seriais nasce de pinout trocado.",9],
+["Ground Fault","Ground Fault (falha de terra)","Fuga de corrente de um condutor para a estrutura/terra, detectada por megagem e monitores de isolação. Em umbilicais, indica dano de isolação ou entrada de água.",9]
+,
+/* --- 11. Dinâmica de Embarcação — 6 DoF & Deriva --- */
+["Heave","Heave","Movimento vertical da embarcação (sobe e desce) — um dos 6 graus de liberdade. É compensado pelo MRU na batimetria; heave mal filtrado vira ondulação no fundo.",10],
+["Surge","Surge","Movimento longitudinal da embarcação (avanço/recuo ao longo do eixo proa-popa) — grau de liberdade translacional dos 6 DoF.",10],
+["Sway","Sway","Movimento transversal da embarcação (deslocamento lateral bombordo-boreste) — grau de liberdade translacional dos 6 DoF.",10],
+["Roll","Roll (balanço)","Rotação em torno do eixo longitudinal (balanço lateral). Roll é o erro angular mais crítico do patch test do MBES: 0,1° de roll vira erro vertical crescente nas bordas do leque.",10],
+["Pitch (Dinâmica)","Pitch (motion)","Rotação em torno do eixo transversal (cabeceio/arfagem). Na dinâmica da embarcação, pitch é movimento — não confundir com pitch de hélice ou de cabo (seção 21).",10],
+["Yaw","Yaw (guinada)","Rotação em torno do eixo vertical (mudança de aproamento). Erro de yaw no patch test desloca as feições lateralmente, proporcional à profundidade.",10],
+["Heading","Heading (aproamento)","Direção para onde a proa aponta, medida em graus a partir do norte verdadeiro. É o que a gyro mede — e não é o rumo sobre o fundo (COG).",10],
+["COG","Course Over Ground","Rumo real do deslocamento sobre o fundo, calculado pelo GNSS a partir das posições sucessivas. Com corrente ou vento, COG difere do heading.",10],
+["SOG","Speed Over Ground","Velocidade real do deslocamento sobre o fundo, calculada pelo GNSS. É a velocidade que importa para ETA e para o espaçamento entre pings.",10],
+["STW","Speed Through Water","Velocidade da embarcação através da água, medida pelo speed log. A diferença entre SOG e STW revela a corrente.",10],
+["Crabbing","Crabbing (deriva compensada)","Navegação com a proa apontada para um lado do rumo real para compensar vento/corrente: a embarcação anda de lado como um caranguejo, mantendo a linha de survey.",10],
+["Rate of Turn","Rate of Turn (ROT)","Velocidade de mudança do aproamento, em graus por minuto, indicada pela gyro e pela sentença ROT. ROT alto na linha invalida dados de MBES/USBL.",10],
+/* --- 12. Física Acústica & Qualidade do Sinal --- */
+["TVG","Time-Varied Gain","Ganho variável no tempo aplicado ao sinal acústico recebido para compensar perdas por espalhamento e absorção conforme a distância. Ajuste errado de TVG distorce o backscatter.",11],
+["SNR","Signal-to-Noise Ratio","Relação sinal/ruído: quanto o eco útil se destaca do ruído ambiente. SNR baixo = detecção fraca, sondagens rejeitadas e buracos no dado.",11],
+["Beamwidth","Beamwidth (largura de feixe)","Largura angular do feixe acústico (ex.: 0,5° × 1°). Define a resolução e o tamanho do footprint no fundo.",11],
+["Footprint","Acoustic Footprint","Área do fundo iluminada por um feixe/pulso acústico. Cresce com a profundidade e com o ângulo de incidência — por isso as bordas do leque têm pior resolução.",11],
+["Nadir","Nadir","Ponto do fundo diretamente abaixo do transdutor, onde os feixes centrais incidem. É a região de melhor qualidade do MBES e referência de calado do sonar.",11],
+["Outer Beams","Outer Beams (feixes externos)","Feixes das bordas do leque multibeam, com incidência rasante: maior footprint, mais ruído e maior sensibilidade a erro de SVP e de roll. São os primeiros a serem cortados no processamento.",11],
+["Acoustic Shadow","Acoustic Shadow (sombra acústica)","Região atrás de um objeto/elevacao onde o som não chega, aparecendo como área escura/sem dado na imagem do SSS. O comprimento da sombra permite estimar a altura do objeto.",11],
+["Multipath","Multipath (multitrajeto)","Eco que chega ao receptor por caminho refletido (superfície, casco, fundo) além do direto, gerando posições fantasmas no USBL e ruído no MBES.",11],
+["Side Lobe","Side Lobe (lóbulo lateral)","Energia acústica irradiada fora do feixe principal. Lóbulos laterais fortes geram ecos falsos de alvos fora do feixe, clássicos em SSS e MBES.",11],
+["Absorption","Absorption (absorção)","Perda de energia do som convertida em calor na água, crescente com a frequência. Limita o alcance de sonares de alta frequência.",11],
+["Reverberation","Reverberation (reverberação)","Soma dos ecos espalhados por fundo, superfície e partículas que mascara o alvo. É o ruído de fundo dominante em águas rasas.",11],
+["Cavitation","Cavitation (cavitação)","Formação e colapso de bolhas de vapor nas hélices e thrusters, gerando ruído acústico intenso que cega USBL e MBES durante manobras de DP.",11],
+["Grazing Angle","Grazing Angle (ângulo de incidência rasante)","Ângulo entre o feixe acústico e a superfície do fundo. Ângulos muito rasantes aumentam sombra e perda de detecção; ângulos próximos ao nadir maximizam o retorno.",11],
+/* --- 13. Engenharia Subsea, Dutos & Estruturas --- */
+["FPSO","Floating Production Storage and Offloading","Navio-plataforma que produz, processa, armazena e transfere óleo. Centro de muitos campos offshore brasileiros e destino de risers e umbilicais.",12],
+["Riser","Riser","Duto vertical que liga o equipamento subsea à plataforma/FPSO, transportando produção ou injeção. Pode ser rígido, flexível ou híbrido.",12],
+["Flowline","Flowline","Duto no fundo do mar que liga o poço/ANM ao manifold ou à base do riser, escoando a produção horizontalmente pelo leito.",12],
+["Umbilical","Umbilical (subsea)","Cabo composto que leva energia elétrica, hidráulica, químicos e fibra óptica da plataforma aos equipamentos subsea. É também o nome do cabo do ROV (umbilical/tether conforme o trecho).",12],
+["ANM","Árvore de Natal Molhada / Wet Christmas Tree","Conjunto de válvulas instalado sobre a cabeça do poço submarino que controla o fluxo de produção. Em inglês, XMT ou Christmas Tree.",12],
+["XMT","Christmas Tree (subsea)","Sigla em inglês da Árvore de Natal Molhada (ANM): equipamento de controle do poço instalado no fundo do mar.",12],
+["Manifold","Manifold (subsea)","Estrutura subsea que concentra e distribui o fluxo de vários poços para as linhas de exportação, com válvulas e conexões para jumpers.",12],
+["Spool","Spool (spoolpiece)","Trecho curto e rígido de duto fabricado sob medida (metrologia) para fechar a ligação entre duas estruturas subsea com desvio conhecido.",12],
+["Jumper","Jumper","Trecho flexível ou rígido curto que interliga equipamentos subsea próximos (ANM–manifold, PLET–PLEM), absorvendo tolerâncias de instalação.",12],
+["Free Span","Free Span (vão livre)","Trecho de duto suspenso sem apoio do fundo, entre duas bermas. Vãos longos sofrem vibração induzida por vórtices (VIV) e fadiga — são medidos e corrigidos com suporte.",12],
+["Mattress","Concrete Mattress (colchão de concreto)","Colchões articulados de concreto lançados sobre dutos/cabos para proteção mecânica e estabilização, ou sob estruturas como fundação.",12],
+["Rock Dumping","Rock Dumping","Lançamento controlado de rocha sobre dutos e cabos para proteção, estabilização e correção de free spans, executado por embarcação fallpipe.",12],
+["Scour","Scour (socavação)","Erosão do fundo ao redor de estruturas e sob dutos causada por correntes, expondo vãos e removendo cobertura. Monitorado em inspeções periódicas.",12],
+["Jacket","Jacket (jaqueta)","Estrutura treliçada de aço fixada ao fundo por estacas, que suporta o convés de plataformas fixas em águas rasas e médias.",12],
+["Monopile","Monopile (monoestaca)","Estaca tubular única de grande diâmetro que serve de fundação para turbinas eólicas offshore e pequenas plataformas.",12],
+/* --- 14. Ancoragem, Reboque & Apoio Marítimo --- */
+["AHTS","Anchor Handling Tug Supply","Embarcação de manuseio de âncoras, reboque e suprimento: lança e recolhe âncoras de plataformas, reboca unidades e apoia operações offshore.",13],
+["PSV","Platform Supply Vessel","Embarcação de suprimento que transporta carga, fluidos e equipamentos entre a base em terra e as plataformas.",13],
+["Catenary","Catenary (catenária)","Curva que um cabo/corrente assume suspenso pelo próprio peso entre a embarcação e a âncora/fundo. Define o comportamento do sistema de ancoragem e do lançamento de dutos.",13],
+["Bollard Pull","Bollard Pull (tração estática)","Força máxima de reboque de um rebocador/AHTS medida em teste com o cabo preso a um cabeço (bollard), expressa em toneladas. É o RG do rebocador.",13],
+["Pennant Wire","Pennant Wire","Cabo de aço intermediário entre a corrente da âncora e o chaser/embarcação, que permite recuperar e manusear a âncora.",13],
+["Chaser","Chaser (collar/ring)","Anel ou colar que desliza pelo pennant wire até a âncora para travá-la e içá-la no manuseio de âncoras pelo AHTS.",13],
+["Tugger Winch","Tugger Winch (guincho auxiliar)","Guincho auxiliar de convés para movimentar cargas, tensionar cabos e apoiar manobras de lançamento e manuseio.",13],
+["Fender","Fender (defensa)","Elemento de proteção (pneu, espuma, borracha) entre embarcações ou entre embarcação e cais/estrutura para absorver impactos na atracação e no transbordo.",13],
+["Fairlead","Fairlead (guia de cabo)","Guia com roletes por onde o cabo de ancoragem/reboque passa na borda da embarcação, reduzindo atrito e desgaste.",13],
+["Chock","Chock (cunho de cabo)","Abertura reforçada na borda/convés por onde passam os cabos de amarração e reboque. Junto ao fairlead, protege o cabo do atrito com a estrutura.",13],
+["Bridle","Bridle (pernada de reboque)","Arranjo de dois ou mais cabos em V que distribui a carga de reboque entre pontos da embarcação rebocada ou da carga içada.",13],
+["Anchor Pattern","Anchor Pattern (padrão de ancoragem)","Desenho planejado das posições das âncoras e linhas ao redor da unidade ancorada, considerando obstáculos subsea, dutos e afastamentos mínimos.",13],
+/* --- 15. Metocean & Condições de Mar --- */
+["Hs","Significant Wave Height","Altura significativa de onda: média do terço maior das ondas, próximo do que um observador estima visualmente. É o número que define limite operacional e WOW.",14],
+["Hmax","Maximum Wave Height","Altura máxima de onda esperada em um estado de mar (aprox. 1,6–2,0 × Hs conforme a duração). Usada em critérios estruturais e de sobrevivência.",14],
+["Tp","Peak Period","Período de pico do espectro de ondas: período da componente com mais energia. Junto com Hs, caracteriza o estado de mar.",14],
+["Tz","Zero-Crossing Period","Período médio de cruzamento zero das ondas, obtido de boias e séries temporais. Alternativa prática ao Tp na caracterização do mar.",14],
+["Swell","Swell (vagão/ondulação)","Ondulação longa e regular gerada por tempestades distantes, que viaja milhares de quilômetros. Swell longo move muito a embarcação mesmo com vento local fraco.",14],
+["Wind Sea","Wind Sea (mar de vento)","Ondas geradas pelo vento local, curtas e irregulares. O estado de mar real é a combinação de wind sea + swell, às vezes de direções diferentes.",14],
+["Beaufort","Beaufort Scale","Escala empírica de força do vento (0–12) baseada no estado do mar e efeitos observados. Ainda usada em diários de bordo e relatórios.",14],
+["Douglas","Douglas Sea Scale","Escala do estado de mar (0–9) baseada na altura das ondas, companheira da escala Beaufort nos boletins metocean.",14],
+["Spring Tide","Spring Tide (maré de sizígia)","Maré de maior amplitude, na lua nova e cheia, quando Sol e Lua se alinham. Correntes mais fortes e maiores variações de nível.",14],
+["Neap Tide","Neap Tide (maré de quadratura)","Maré de menor amplitude, nos quartos de lua. Janela preferida para operações sensíveis a corrente.",14],
+["Datum de Redução","Chart Datum / Reduction Datum (NR)","Nível de referência ao qual as profundidades são reduzidas (no Brasil, definido pela DHN, próximo ao LAT). Toda sondagem entregue deve declarar seu datum de redução.",14],
+["NR","Nível de Redução","Sigla brasileira do datum de redução das sondagens e cartas náuticas. Reduzir ao NR é aplicar a maré do marégrafo às profundidades medidas.",14],
+["Drift","Drift (deriva)","Deslocamento da embarcação causado por vento e corrente quando sem propulsão ou fora de estação. Em DP, o drift é o que o sistema combate continuamente.",14],
+["Set","Set (direção da corrente)","Direção para a qual a corrente empurra a embarcação (o drift é a velocidade resultante). Par clássico set & drift dos cálculos de navegação.",14],
+["Termoclina","Thermocline","Camada da coluna d'água com queda rápida de temperatura. Curva os raios acústicos e muda a velocidade do som — inimiga silenciosa do MBES sem SVP atualizado.",14],
+["Haloclina","Halocline","Camada com variação rápida de salinidade, comum perto de foz de rios. Também altera a velocidade do som e o perfil de SVP.",14],
+/* --- 16. Equipamentos de Convés, Guincho & Reboque --- */
+["Winch","Winch (guincho)","Guincho de convés que enrola e desenrola cabo de aço, umbilical ou cabo do towfish, controlando tensão e comprimento lançado (cable out).",15],
+["A-Frame","A-Frame (pórtico em A)","Pórtico articulado em forma de A na popa que lança e recolhe ROV, towfish e sensores por cima da popa, afastando a carga do casco.",15],
+["Davit","Davit (turco)","Braço/grua menor para lançar equipamentos leves e botes pela borda. Usado em lançamentos over-the-side de sensores e transponders.",15],
+["Slip Ring","Slip Ring (anéis coletores)","Conjunto de anéis no tambor do guincho que transfere energia e sinal (elétrico e fibra) do cabo enrolado para a parte fixa, sem torcer os condutores.",15],
+["Sheave","Sheave (roldana)","Roldana por onde o cabo passa no A-frame, davit ou pórtico, mudando sua direção. Diâmetro da sheave define o raio mínimo de curvatura do cabo.",15],
+["Patesca","Block / Snatch Block","Nome brasileiro da roldana/bloco de polia usado em moitões e arranjos de içamento e reboque no convés.",15],
+["Towfish","Towfish (peixe rebocado)","Corpo rebocado que carrega SSS, MAG ou SBP atrás/abaixo da embarcação, longe do ruído e da bolha do casco, em profundidade controlada.",15],
+["Layback","Layback","Distância horizontal entre a posição GNSS da embarcação e a posição real do towfish/sensor rebocado atrás dela. Sem layback (e sem USBL no fish), a posição do dado está errada.",15],
+["Cable Out","Cable Out (cabo lançado)","Comprimento de cabo desenrolado do guincho. Junto com a profundidade e a catenária, estima-se o layback do towfish.",15],
+["Depressor","Depressor (asa depressora)","Hidrofólio rebocado que gera força para baixo e afunda o towfish/cabo, permitindo trabalhar fundo sem cabo infinito.",15],
+["V-Fin","V-Fin (depressor em V)","Tipo de depressor em formato de V, muito usado com towfish de SSS para manter profundidade estável de reboque.",15],
+["Transponder","Transponder (acústico)","Equipamento submerso que responde a interrogacões acústicas do USBL/LBL com um pulso codificado, permitindo medir sua posição. Coração do posicionamento acústico.",15],
+["Beacon","Beacon (transponder/baliza)","Sinônimo operacional de transponder acústico; também usado para balizas de superfície e radiobeacons. No convés, beacon sem etiqueta vira beacon perdido.",15],
+["Shackle","Shackle (manilha)","Manilha: elo metálico em U ou lira com pino rosqueado que conecta cabos, correntes e cargas em içamentos e ancoragem. Verifique sempre o WLL gravado.",15],
+["Swivel","Swivel (destorcedor)","Peça giratória que permite rotação entre dois trechos de cabo/corrente sem transmitir torção, protegendo umbilicais e cabos de reboque.",15],
+["Tether","Tether (cabo do ROV)","Cabo flexível e flutuante que liga o ROV ao TMS, dando liberdade de movimento ao veículo perto do fundo. Distinto do umbilical principal, que vai do TMS à embarcação.",15],
+/* --- 17. Processamento, QC & Anomalias de Dados --- */
+["Spikes","Spikes (picos espúrios)","Sondagens pontuais muito acima ou abaixo do fundo real, causadas por peixes, bolhas, ruído ou detecção errada. Removidos na limpeza (despiking) com critério, não no escuro.",16],
+["Outliers","Outliers","Pontos estatisticamente fora da superfície esperada. Nem todo outlier é erro: pode ser um objeto real no fundo — confira antes de apagar.",16],
+["Holiday","Holiday (falha de cobertura)","Buraco na cobertura do levantamento: área sem dados válidos por falha de sensor, manobra ou rejeição excessiva. Holiday em área crítica significa voltar e relançar a linha.",16],
+["Gap","Gap (lacuna)","Intervalo sem registro em uma série de dados (posição, atitude, profundidade). Gaps de GGA ou MRU no meio da linha costumam invalidar o trecho.",16],
+["Swath","Swath (faixa varrida)","Faixa de fundo coberta por um passe do MBES ou SSS, cuja largura depende da profundidade e do ângulo de abertura do leque.",16],
+["Overlap","Overlap (recobrimento)","Sobreposição planejada entre faixas adjacentes (tipicamente 10–20% ou mais) para garantir cobertura total sem holidays entre linhas.",16],
+["Tie-line","Tie-line (linha de controle)","Linha transversal às linhas principais, levantada para controle de qualidade: a comparação nas interseções (crosscheck) revela erros de maré, SVP e calibração.",16],
+["Crosscheck","Crosscheck (verificação cruzada)","Análise estatística das diferenças entre linhas principais e tie-lines nos cruzamentos, exigida pela IHO S-44 para validar o levantamento.",16],
+["Refração","Refraction (refração acústica)","Curvatura dos raios acústicos ao atravessar camadas de velocidade do som diferentes. É a causa física dos artefatos smile e frown no MBES.",16],
+["Smile","Smile (artefato)","Artefato do MBES em que as bordas do leque aparecem mais rasas que o centro (fundo sorrindo), típico de SVP desatualizado com velocidade menor em profundidade.",16],
+["Frown","Frown (artefato)","Artefato inverso do smile: bordas do leque mais fundas que o centro (fundo franzido), típico de perfil de SVP com velocidade maior que a real em profundidade.",16],
+["Backscatter","Backscatter (retroespalhamento)","Intensidade do eco acústico que retorna ao sonar, relacionada ao tipo de fundo (areia, lama, rocha, cascalho). Gera mosaicos de caracterização do leito junto à batimetria.",16],
+["Ping Rate","Ping Rate (taxa de ping)","Número de pings por segundo do sonar. Limitado pela profundidade (o som precisa ir e voltar): fundo mais fundo, ping rate menor.",16],
+["PRF","Pulse Repetition Frequency","Frequência de repetição de pulsos, equivalente operacional ao ping rate em sonares e radares. Define a taxa máxima de atualização do dado.",16],
+["GRID","Grid (grade regular)","Superfície batimétrica em grade regular de células (ex.: 1 m × 1 m), gerada a partir das sondagens. Resolução da grade deve ser compatível com a densidade real dos dados.",16],
+["TIN","Triangulated Irregular Network","Superfície formada por triângulos entre pontos irregulares, preservando feições e quebras de relevo melhor que a grade em áreas esparsas.",16],
+["CUBE","Combined Uncertainty and Bathymetry Estimator","Algoritmo de geração de superfície que usa a incerteza (TPU) de cada sondagem para estimar a profundidade mais provável por célula e rejeitar outliers com base estatística.",16],
+["Despiking","Despiking (limpeza de picos)","Processo de detecção e remoção de spikes nas sondagens, manual ou automático, sempre com registro do critério usado para auditoria.",16],
+/* --- 18. Segurança Offshore & Rotina de Embarque — HSE --- */
+["CBSP","Curso Básico de Segurança de Plataforma","Certificação brasileira obrigatória de segurança offshore (sobrevivência, incêndio, primeiros socorros), equivalente ao BOSIET internacional. Sem CBSP válido, não embarca.",17],
+["HUET","Helicopter Underwater Escape Training","Treinamento de escape de helicóptero submerso, obrigatório para quem voa para plataformas. Inclui a simulação de capotamento na piscina com o simulador.",17],
+["SISPAT","Sistema de Patrulhamento / Segurança Patrimonial (contexto)","Sigla encontrada em procedimentos de acesso e segurança patrimonial de bases e embarcações. Confirme o significado no procedimento local da empresa antes de citar em relatório.",17],
+["JSA","Job Safety Analysis","Análise de segurança da tarefa: decomposição do trabalho em etapas com perigos e controles de cada uma, feita antes de atividades não rotineiras.",17],
+["TRA","Task Risk Assessment","Avaliação de risco da tarefa, documento irmão da JSA/APR que classifica riscos e define medidas de controle e responsáveis.",17],
+["TBT","Toolbox Talk","Reunião curta de segurança antes do turno/tarefa, na caixa de ferramentas: revisa a atividade do dia, riscos e controles com toda a equipe.",17],
+["DDS","Diálogo Diário de Segurança","Versão brasileira do toolbox talk: conversa diária curta de segurança antes do trabalho, registrada em lista de presença.",17],
+["Muster Station","Muster Station (ponto de encontro)","Local designado para reunião e contagem da tripulação em emergências, indicado no plano de emergência e no cartão de embarque. Saiba o seu antes de precisar.",17],
+["P&ID","Piping and Instrumentation Diagram","Diagrama de tubulação e instrumentação da planta: mostra linhas, válvulas, instrumentos e intertravamentos. Documento base de processo e de LOTO.",17],
+["EPI","Equipamento de Proteção Individual","Equipamento de proteção do trabalhador (capacete, óculos, luva, protetor, colete). Em inglês, PPE. É a última barreira — as anteriores são eliminar e controlar o risco.",17],
+["PPE","Personal Protective Equipment","Sigla em inglês de EPI. Em relatórios bilíngues, EPI e PPE são o mesmo item: proteção individual obrigatória conforme a tarefa.",17],
+["LOTO","Lockout / Tagout","Bloqueio e etiquetagem de fontes de energia antes de manutenção: cadeado + etiqueta + teste de energia zero. Ninguém retira o cadeado do outro.",17],
+["SWA","Stop Work Authority","Autoridade de parar o trabalho: qualquer pessoa pode (e deve) interromper uma atividade insegura, sem represália. Exercer o SWA é cultura, não insubordinação.",17],
+["Medevac","Medical Evacuation","Evacuação aeromédica de tripulante doente ou ferido, por helicóptero ou embarcação, coordenada com a telemedicina e a base em terra.",17],
+/* --- 19. Documentação, Auditoria & Regulação --- */
+["RT","Responsável Técnico","Profissional legalmente responsável pelo serviço perante o conselho de classe (CREA) e o cliente. Emite e assina a ART dos trabalhos de engenharia/survey.",18],
+["ART","Anotação de Responsabilidade Técnica","Documento do sistema CONFEA/CREA que formaliza a responsabilidade técnica por obra ou serviço. Sem ART, o levantamento não tem responsável legal.",18],
+["NORMAM-501","NORMAM-501 (DPC/DHN)","Norma da Autoridade Marítima brasileira que regula os levantamentos hidrográficos: define autorização, categorias e entrega de dados à DHN.",18],
+["LHC","Levantamento Hidrográfico de Categoria (NORMAM-501)","Sigla usada nos processos de autorização e classificação de levantamentos hidrográficos junto à DHN conforme a NORMAM-501. Confira a categoria exigida no contrato.",18],
+["BoM","Bill of Materials","Lista de materiais do projeto/mobilização: tudo que deve embarcar, com quantidades. Base do packing list e da conferência de MOB/DEMOB.",18],
+["Packing List","Packing List (romaneio)","Romaneio das caixas e volumes embarcados, com conteúdo, peso e dimensões. Documento de logística e de alfândega — e a salvação na hora de achar um cabo.",18],
+["NCR","Non-Conformance Report","Relatório de não conformidade: registra desvio de procedimento, especificação ou qualidade, com causa e ação corretiva. NCR bem escrita protege a empresa e o projeto.",18],
+["MoM","Minutes of Meeting","Ata de reunião: decisões, responsáveis e prazos registrados e distribuídos. O que não está na MoM, na prática, não foi decidido.",18],
+["As-Laid","As-Laid (como lançado)","Levantamento da posição real do duto/cabo logo após o lançamento, antes do enterramento. Base para o as-trenched e para o as-built final.",18],
+["As-Trenched","As-Trenched (como enterrado)","Levantamento após o enterramento do duto/cabo, confirmando DoC/DoL e a posição final enterrada ao longo de toda a rota (por KP).",18],
+["BOQ","Bill of Quantities","Planilha de quantidades do contrato: itens, unidades e quantidades previstas para medição e faturamento dos serviços.",18],
+["QC Checklist","Quality Control Checklist","Lista de verificação de qualidade com itens objetivos por etapa (mobilização, calibração, aquisição, processamento, entrega), assinada pelo responsável.",18],
+["Audit Trail","Audit Trail (trilha de auditoria)","Registro cronológico e rastreável de tudo que foi feito com os dados e documentos: quem, quando, o quê. Sem audit trail, não há como defender o dado depois.",18],
+["Calibration Certificate","Calibration Certificate","Certificado de calibração de um sensor/instrumento, emitido por laboratório, com rastreabilidade e validade. Vencido = sensor fora de operação até recalibrar.",18],
+/* --- 20. Termos Gerais, Normas & Rotina de Campanha --- */
+["QC","Quality Control","Controle de qualidade: verificações técnicas sobre o dado e o processo (crosscheck, TPU, checklists) para garantir que o produto atende à especificação.",19],
+["QA","Quality Assurance","Garantia da qualidade: o sistema de gestão (procedimentos, auditorias, treinamentos) que faz o QC acontecer sempre, não só quando alguém lembra.",19],
+["DPR","Daily Progress Report","Relatório diário de progresso da campanha: atividades, produção, tempos (operacional, standby, WOW, downtime), HSE e previsão. É o documento mais lido pelo cliente.",19],
+["Timesheet","Timesheet (folha de horas)","Registro de horas trabalhadas por pessoa/embarcação no período, base de faturamento e de controle de embarque.",19],
+["Logbook","Logbook (diário de bordo)","Diário oficial de registro cronológico dos eventos da embarcação e da operação. O que acontece e não vai para o logbook vira disputa depois.",19],
+["Handover","Handover (passagem de turno/serviço)","Passagem formal de turno ou de função, com pendências, estado dos sistemas e riscos comunicados por escrito. Handover verbal e sem registro é onde nascem os incidentes.",19],
+["Standby","Standby (de prontidão)","Tempo em prontidão aguardando janela, instrução ou condição para operar. No DPR, standby se separa de WOW e de downtime — cada um tem dono diferente.",19],
+["Crew Change","Crew Change (troca de tripulação)","Troca programada das equipes embarcadas, com transporte, briefing de entrada e handover entre turmas. Logística crítica em campanhas longas.",19],
+["Briefing","Briefing (instrução prévia)","Reunião de alinhamento antes da operação: objetivo, plano, riscos, funções e comunicações. Briefing feito às pressas aparece depois no relatório de incidente.",19],
+["Debriefing","Debriefing (revisão pós-operação)","Reunião de lições aprendidas ao fim da tarefa/campanha: o que funcionou, o que falhou e o que muda no procedimento.",19],
+["Cal Report","Calibration Report","Relatório de calibração de um sistema (patch test, USBL cal, gyro cal) com método, resultados e valores aplicados no software de aquisição.",19],
+["DHN","Diretoria de Hidrografia e Navegação","Órgão da Marinha do Brasil responsável por hidrografia, cartas náuticas e regulação dos levantamentos (NORMAM-501).",19],
+["CHM","Centro de Hidrografia da Marinha","Centro da DHN que produz e atualiza cartas náuticas, avisos aos navegantes e previsões de maré no Brasil.",19],
+["SoW","Scope of Work","Escopo de trabalho: documento que define exatamente o que será executado, onde, com que padrão e o que está fora do escopo. Leia o SoW antes de discutir prazo.",19],
+["MoC","Management of Change","Gestão de mudança: processo formal para avaliar e aprovar qualquer alteração de plano, equipamento, pessoal-chave ou procedimento no meio da campanha.",19],
+["PTW","Permit to Work","Permissão de trabalho: autorização formal para executar tarefa de risco (altura, espaço confinado, energia), com controles verificados. No Brasil, ligada à APR.",19],
+["APR","Análise Preliminar de Risco","Documento brasileiro de análise de riscos da tarefa, base da PTW nacional: lista perigos, controles e responsáveis antes do início do trabalho.",19],
+["CA","Certificado de Aprovação (EPI)","Número de certificação do EPI emitido pelo órgão competente brasileiro, gravado no próprio equipamento. EPI sem CA válido não pode ser usado.",19],
+["CC","Crew Coordinator / Controle de Campanha (contexto)","Sigla curta de uso interno variável (coordenação de tripulação, centro de controle). Em documentos de campanha, confirme o significado na lista de siglas do projeto.",19],
+["SO","Solicitação / Ordem de Serviço (contexto)","Em rotina administrativa offshore, SO aparece como solicitação ou ordem de serviço que autoriza e registra uma atividade ou compra. Confirme no sistema da empresa.",19],
+["PC","Personal Computer / Plano de Campanha (contexto)","Sigla ambígua: de computador pessoal a plano de campanha. O contexto do documento decide — por isso listas de siglas existem.",19],
+["LED","Light-Emitting Diode","Diodo emissor de luz: indicador luminoso onipresente em painéis e sensores. LED apagado onde devia piscar é o primeiro sintoma de metade dos diagnósticos.",19],
+["Backup","Backup (cópia de segurança)","Cópia dos dados em mídia separada, com rotina e conferência. Dado de survey sem backup em dois lugares é dado que ainda não existe.",19],
+["NAS","Network Attached Storage","Armazenamento conectado à rede usado a bordo/escritório para centralizar dados de aquisição com acesso compartilhado controlado.",19],
+["RAID","Redundant Array of Independent Disks","Arranjo de discos com redundância (espelhamento/paridade) que protege contra falha de um disco. RAID não é backup: protege de falha de disco, não de exclusão ou ransomware.",19],
+/* --- 21. Pegadinhas & Siglas de Duplo Sentido a Bordo --- */
+["MOB ⚡","Man Overboard","Pegadinha clássica: em segurança, MOB é homem ao mar (emergência com boia, alarme e manobra). Em logística de campanha, MOB é mobilização. O contexto decide — e errar o contexto é feio.",20],
+["Pitch ⚡","Pitch (duplo sentido)","Pitch pode ser: (1) movimento de cabeceio da embarcação; (2) passo de hélice ou de rosca; (3) inclinação de cabo/sensor. Pergunte qual pitch antes de anotar o valor.",20],
+["Line ⚡","Line (duplo sentido)","Line pode ser: (1) linha de levantamento de survey; (2) cabo/amarra de convés; (3) duto (flowline). Em “run the line”, é survey; em “handle the line”, é convés.",20],
+["Fix ⚡","Fix (duplo sentido)","Fix pode ser: (1) posição determinada (GNSS fix, RTK fix = solução inteira de alta precisão); (2) conserto/reparo em inglês coloquial. “We lost the fix” é posicionamento, não manutenção.",20],
+["Draft ⚡","Draft (duplo sentido)","Draft pode ser: (1) calado da embarcação; (2) rascunho de documento (“draft report”); (3) corrente de ar. Relatório “em draft” não tem nada a ver com a quilha.",20],
+["Sounding ⚡","Sounding (duplo sentido)","Sounding pode ser: (1) sondagem batimétrica (profundidade medida); (2) sondagem de tanque (nível de líquido); (3) ato de soar a buzina/sinal. O setor define o significado.",20],
+["Trim ⚡","Trim (duplo sentido)","Trim pode ser: (1) compasso longitudinal da embarcação (diferença de calado proa-popa); (2) ajuste fino de um parâmetro/sensor; (3) acabamento. Em offsets, trim é atitude; em software, é ajuste.",20],
+["Heading ⚡","Heading (duplo sentido)","Heading pode ser: (1) aproamento da embarcação em graus; (2) título/cabeçalho de documento ou tabela. “Check the heading” no passadiço é gyro; no relatório, é formatação.",20]
+];
+
+/* ============ Estado (favoritos, tema e vista salvos neste aparelho) ============ */
+var LS_FAV = "glossario-survey-favs-v1";
+var LS_THEME = "glossario-survey-theme-v1";
+var LS_VIEW = "glossario-survey-view-v1";
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+var favs = {};
+try { favs = JSON.parse(lsGet(LS_FAV, "{}")) || {}; } catch(e){ favs = {}; }
+var state = {
+  q: "",
+  cat: "all",
+  favOnly: false,
+  view: lsGet(LS_VIEW, "cards") === "list" ? "list" : "cards"
+};
+
+/* ============ Tema: começa no escuro naval; respeita escolha salva ============ */
+var themeBtn = document.getElementById("themeBtn");
+var themeLabel = document.getElementById("themeLabel");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  themeLabel.textContent = t === "dark" ? "Tema claro" : "Tema escuro";
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", t === "dark" ? "#0b1120" : "#eef2f7");
+}
+applyTheme(lsGet(LS_THEME, "dark") === "light" ? "light" : "dark");
+themeBtn.addEventListener("click", function(){
+  var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next); lsSet(LS_THEME, next);
+});
+
+/* ============ Normalização (busca sem acento) com mapa de índices ============ */
+function normalizeWithMap(str){
+  var out = "", map = [];
+  for (var i = 0; i < str.length; i++){
+    var ch = str.charAt(i);
+    var norm = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (norm.length === 0){ norm = ch.toLowerCase(); }
+    for (var j = 0; j < norm.length; j++){ out += norm.charAt(j); map.push(i); }
+  }
+  map.push(str.length);
+  return { text: out, map: map };
+}
+function normStr(s){ return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+/* Pré-processa os termos */
+var TERMS = DATA.map(function(d, i){
+  return {
+    id: i, sigla: d[0], en: d[1], def: d[2], cat: d[3],
+    hay: normStr(d[0] + " " + d[1] + " " + d[2] + " " + CATS[d[3]])
+  };
+});
+var catCount = CATS.map(function(_, ci){ return TERMS.filter(function(t){ return t.cat === ci; }).length; });
+
+/* ============ Elementos ============ */
+var qInput = document.getElementById("q");
+var searchBox = document.getElementById("searchBox");
+var catSel = document.getElementById("catSel");
+var chipsEl = document.getElementById("chips");
+var resultsEl = document.getElementById("results");
+var emptyEl = document.getElementById("emptyState");
+var titleEl = document.getElementById("resultTitle");
+var toastEl = document.getElementById("toast");
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+}
+
+/* ============ Dropdown + chips de seções ============ */
+function buildFilters(){
+  var opts = '<option value="all">Todas as seções (21)</option><option value="fav">★ Meus favoritos</option>';
+  CATS.forEach(function(c, i){ opts += '<option value="' + i + '">' + (i + 1) + '. ' + escapeHtml(c) + ' (' + catCount[i] + ')</option>'; });
+  catSel.innerHTML = opts;
+  var html = '<button type="button" class="chip" data-cat="all" aria-pressed="true">Todas<small>' + TERMS.length + '</small></button>';
+  html += '<button type="button" class="chip fav-chip" data-cat="fav" aria-pressed="false">★ Favoritos<small id="chipFavCount">' + favCount() + '</small></button>';
+  CATS.forEach(function(c, i){
+    html += '<button type="button" class="chip" data-cat="' + i + '" aria-pressed="false">' + (i + 1) + '. ' + escapeHtml(c) + '<small>' + catCount[i] + '</small></button>';
+  });
+  chipsEl.innerHTML = html;
+  chipsEl.querySelectorAll(".chip").forEach(function(ch){
+    ch.addEventListener("click", function(){ setCategory(ch.getAttribute("data-cat")); });
+  });
+}
+function favCount(){ return Object.keys(favs).filter(function(k){ return favs[k]; }).length; }
+function syncFilterUI(){
+  catSel.value = state.favOnly ? "fav" : state.cat;
+  chipsEl.querySelectorAll(".chip").forEach(function(ch){
+    var v = ch.getAttribute("data-cat");
+    var active = state.favOnly ? v === "fav" : (v === String(state.cat) || (state.cat === "all" && v === "all"));
+    ch.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  document.getElementById("favOnly").setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  var cfc = document.getElementById("chipFavCount");
+  if (cfc) cfc.textContent = favCount();
+}
+function setCategory(v){
+  if (v === "fav"){ state.favOnly = true; state.cat = "all"; }
+  else { state.favOnly = false; state.cat = v === "all" ? "all" : parseInt(v, 10); }
+  syncFilterUI(); render();
+}
+catSel.addEventListener("change", function(){ setCategory(catSel.value); });
+document.getElementById("favOnly").addEventListener("click", function(){
+  if (state.favOnly){ state.favOnly = false; } else { state.favOnly = true; state.cat = "all"; }
+  syncFilterUI(); render();
+});
+
+/* ============ Busca ============ */
+qInput.addEventListener("input", function(){
+  state.q = qInput.value;
+  searchBox.classList.toggle("has-text", state.q.length > 0);
+  render();
+});
+document.getElementById("clearQ").addEventListener("click", function(){
+  qInput.value = ""; state.q = ""; searchBox.classList.remove("has-text"); render(); qInput.focus();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "/" && document.activeElement !== qInput && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    e.preventDefault(); qInput.focus(); qInput.select();
+  }
+  if (e.key === "Escape" && document.activeElement === qInput){
+    qInput.value = ""; state.q = ""; searchBox.classList.remove("has-text"); render();
+  }
+});
+document.getElementById("resetFilters").addEventListener("click", function(){
+  qInput.value = ""; state.q = ""; searchBox.classList.remove("has-text");
+  state.favOnly = false; state.cat = "all"; syncFilterUI(); render(); qInput.focus();
+});
+
+/* ============ Vista Cards / Lista ============ */
+var viewCards = document.getElementById("viewCards");
+var viewList = document.getElementById("viewList");
+function syncViewUI(){
+  viewCards.setAttribute("aria-pressed", state.view === "cards" ? "true" : "false");
+  viewList.setAttribute("aria-pressed", state.view === "list" ? "true" : "false");
+}
+viewCards.addEventListener("click", function(){ state.view = "cards"; lsSet(LS_VIEW, "cards"); syncViewUI(); render(); });
+viewList.addEventListener("click", function(){ state.view = "list"; lsSet(LS_VIEW, "list"); syncViewUI(); render(); });
+
+/* ============ Utilidades de renderização ============ */
+function escapeHtml(s){
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function highlight(text, query){
+  if (!query) return escapeHtml(text);
+  var nq = normStr(query).trim();
+  if (!nq) return escapeHtml(text);
+  var built = normalizeWithMap(text);
+  var idx = built.text.indexOf(nq);
+  if (idx === -1) return escapeHtml(text);
+  var out = "", pos = 0, guard = 0;
+  while (idx !== -1 && guard < 40){
+    var start = built.map[idx];
+    var end = built.map[idx + nq.length];
+    out += escapeHtml(text.slice(pos, start)) + "<mark>" + escapeHtml(text.slice(start, end)) + "</mark>";
+    pos = end;
+    idx = built.text.indexOf(nq, idx + Math.max(nq.length, 1));
+    guard++;
+  }
+  out += escapeHtml(text.slice(pos));
+  return out;
+}
+var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+function cardHtml(t){
+  var isFav = !!favs[t.id];
+  var q = state.q;
+  return '<article class="card" data-id="' + t.id + '">' +
+    '<div class="card-main">' +
+      '<div class="card-top"><span class="sigla">' + highlight(t.sigla, q) + '</span></div>' +
+      '<div class="en">' + highlight(t.en, q) + '</div>' +
+      '<p class="def">' + highlight(t.def, q) + '</p>' +
+    '</div>' +
+    '<div class="card-foot">' +
+      '<span class="cat-tag">' + (t.cat + 1) + '. ' + escapeHtml(CATS[t.cat]) + '</span>' +
+      '<span class="actions" style="display:flex;gap:6px">' +
+        '<button type="button" class="icon-btn copy-btn" data-copy="' + t.id + '" aria-label="Copiar ' + escapeHtml(t.sigla) + ' com definição" title="Copiar sigla + definição">' + COPY_SVG + '</button>' +
+        '<button type="button" class="icon-btn star-btn" data-fav="' + t.id + '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="Favoritar ' + escapeHtml(t.sigla) + '" title="Favoritar">★</button>' +
+      '</span>' +
+    '</div>' +
+  '</article>';
+}
+
+function render(){
+  var nq = normStr(state.q).trim();
+  var filtered = TERMS.filter(function(t){
+    if (state.favOnly && !favs[t.id]) return false;
+    if (state.cat !== "all" && t.cat !== state.cat) return false;
+    if (nq && t.hay.indexOf(nq) === -1) return false;
+    return true;
+  });
+  document.getElementById("statTotal").textContent = TERMS.length;
+  document.getElementById("statFav").textContent = favCount();
+  document.getElementById("statShown").textContent = filtered.length;
+  if (state.favOnly) titleEl.textContent = "Meus favoritos ★";
+  else if (state.cat !== "all") titleEl.textContent = (state.cat + 1) + ". " + CATS[state.cat];
+  else if (nq) titleEl.textContent = "Resultados da busca";
+  else titleEl.textContent = "Todos os termos";
+
+  emptyEl.hidden = filtered.length > 0;
+  if (!filtered.length){ resultsEl.innerHTML = ""; return; }
+
+  var byCat = {};
+  filtered.forEach(function(t){ (byCat[t.cat] = byCat[t.cat] || []).push(t); });
+  var showHeads = state.cat === "all";
+  var html = "";
+  Object.keys(byCat).sort(function(a, b){ return a - b; }).forEach(function(ci){
+    var list = byCat[ci];
+    html += '<section class="cat-block">';
+    if (showHeads){
+      html += '<div class="cat-head"><span class="num">' + String(Number(ci) + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(CATS[ci]) + '</h3><span>' + list.length + (list.length === 1 ? " termo" : " termos") + '</span></div>';
+    }
+    html += '<div class="grid' + (state.view === "list" ? " list" : "") + '">' + list.map(cardHtml).join("") + '</div></section>';
+  });
+  resultsEl.innerHTML = html;
+
+  resultsEl.querySelectorAll("[data-fav]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-fav");
+      if (favs[id]){ delete favs[id]; toast("Removido dos favoritos"); }
+      else { favs[id] = true; toast("★ Adicionado aos favoritos"); }
+      lsSet(LS_FAV, JSON.stringify(favs));
+      document.getElementById("statFav").textContent = favCount();
+      var cfc = document.getElementById("chipFavCount");
+      if (cfc) cfc.textContent = favCount();
+      if (state.favOnly){ render(); } else { btn.setAttribute("aria-pressed", favs[id] ? "true" : "false"); }
+    });
+  });
+  resultsEl.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var t = TERMS[Number(btn.getAttribute("data-copy"))];
+      var text = t.sigla.replace(" ⚡", "") + " — " + t.en + ": " + t.def + " [" + CATS[t.cat] + "]";
+      copyText(text, btn);
+    });
+  });
+}
+function copyText(text, btn){
+  function done(){
+    if (btn){ var old = btn.innerHTML; btn.innerHTML = CHECK_SVG; btn.classList.add("copied");
+      setTimeout(function(){ btn.innerHTML = old; btn.classList.remove("copied"); }, 1400); }
+    toast("Copiado: " + text.slice(0, 60) + "…");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("Não foi possível copiar automaticamente"); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ============ Instalação (PWA) ============ */
+var deferredPrompt = null;
+var installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault(); deferredPrompt = e; installBtn.hidden = false;
+});
+installBtn.addEventListener("click", function(){
+  if (deferredPrompt && typeof deferredPrompt.prompt === "function"){
+    deferredPrompt.prompt();
+    if (deferredPrompt.userChoice){ deferredPrompt.userChoice.then(function(){ deferredPrompt = null; installBtn.hidden = true; }); }
+    return;
+  }
+  openInstallDialog();
+});
+window.addEventListener("appinstalled", function(){ installBtn.hidden = true; toast("App instalado. Bom trabalho a bordo!"); });
+var dlg = document.getElementById("installDialog");
+function openInstallDialog(){ dlg.hidden = false; document.getElementById("dlgClose").focus(); }
+function closeInstallDialog(){ dlg.hidden = true; }
+document.getElementById("howInstallBtn").addEventListener("click", openInstallDialog);
+document.getElementById("dlgClose").addEventListener("click", closeInstallDialog);
+dlg.addEventListener("click", function(e){ if (e.target === dlg) closeInstallDialog(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !dlg.hidden) closeInstallDialog(); });
+
+/* Manifesto gerado em tempo de execução (arquivo único) */
+try {
+  var manifest = {
+    name: "Glossário Técnico de Survey & Operações Offshore",
+    short_name: "Glossário Survey",
+    description: "Consulta offline de siglas e termos técnicos de Survey e Operações Offshore.",
+    start_url: ".", scope: ".", display: "standalone",
+    background_color: "#0b1120", theme_color: "#0b1120", lang: "pt-BR",
+    icons: [{ src: "icon.webp", sizes: "512x512", type: "image/webp", purpose: "any" }]
+  };
+  var mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+  var mLink = document.createElement("link");
+  mLink.rel = "manifest"; mLink.href = URL.createObjectURL(mBlob);
+  document.head.appendChild(mLink);
+} catch(e){}
+/* Service worker embutido: cacheia esta página para uso offline */
+if ("serviceWorker" in navigator && window.isSecureContext){
+  try {
+    var swCode = "self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open('glossario-survey-v1').then(function(c){return c.addAll(['./']);}))});" +
+      "self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim())});" +
+      "self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).then(function(resp){var cp=resp.clone();caches.open('glossario-survey-v1').then(function(c){c.put(e.request,cp)});return resp;}).catch(function(){return caches.match('./');});}))});";
+    var swBlob = new Blob([swCode], { type: "text/javascript" });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function(){});
+  } catch(e){}
+}
+
+/* ============ Inicialização ============ */
+buildFilters();
+syncFilterUI();
+syncViewUI();
+render();
+</script>
+</body>
+</html>
