@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" content="#0b1120" />
-<meta name="description" content="Glossário técnico offline com mais de 275 siglas de Survey Hidrográfico, Posicionamento, Geofísica, ROV/AUV, Geodésia e Operações Offshore." />
+<meta name="description" content="Glossário técnico offline com 452 siglas de Survey Hidrográfico, Posicionamento, Geofísica, ROV/AUV, Geodésia e Operações Offshore." />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -129,6 +129,30 @@
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .chip.fav-chip[aria-pressed="true"]{background:var(--star);border-color:var(--star);color:#231a02}
 
+  /* ---------- Filtros recolhíveis (busca sempre visível, resto suspenso) ---------- */
+  .filter-toggle{
+    appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--text);
+    border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;flex:0 1 auto;max-width:100%;text-align:left;
+  }
+  .filter-toggle:hover{border-color:var(--accent)}
+  .filter-toggle svg{width:17px;height:17px;flex:none}
+  .filter-toggle .chev{width:16px;height:16px;color:var(--muted);transition:transform .18s ease}
+  .filter-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .filter-toggle.has-active{border-color:var(--accent)}
+  .filter-toggle-label{flex:none}
+  .filter-active{
+    color:var(--muted);font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;max-width:240px;
+  }
+  .filter-toggle.has-active .filter-active{color:var(--accent);font-weight:700}
+  .filter-panel{padding-top:2px}
+  .filter-panel[hidden]{display:none}
+  .filter-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:10px}
+  .filter-controls select#catSel,.filter-controls select#eqMakerSel{flex:1 1 240px}
+  .eq-filter-wrap{margin-bottom:12px}
+  .eq-filter-wrap .filter-panel .chips{margin-bottom:0}
+
   /* ---------- Results ---------- */
   main{padding:20px 0 8px}
   .result-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -160,6 +184,26 @@
   .star-btn[aria-pressed="true"]{color:var(--star);border-color:var(--star)}
   .copy-btn.copied{color:var(--accent2);border-color:var(--accent2)}
   mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+
+  /* ---------- Modo compacto (padrão sempre: só a sigla, clique expande) ---------- */
+  .grid.compact{display:flex;flex-direction:column;gap:8px}
+  .grid.compact .card.compact-card{padding:0;gap:0;overflow:hidden}
+  .grid.list.compact{background:transparent;border:none;box-shadow:none;overflow:visible;gap:8px}
+  .grid.list.compact .card.compact-card{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;padding:0}
+  .compact-head{
+    appearance:none;width:100%;border:none;background:transparent;color:var(--text);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px;cursor:pointer;font:inherit;text-align:left;min-height:48px;
+  }
+  .compact-head:hover{background:var(--surface2)}
+  .compact-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .compact-head .sigla{font-size:1.05rem}
+  .compact-head .chev{width:18px;height:18px;flex:none;color:var(--faint);transition:transform .18s ease}
+  .card.compact-card.expanded .compact-head .chev{transform:rotate(180deg);color:var(--accent)}
+  .compact-body{border-top:1px solid var(--line);padding:10px 14px 12px;display:flex;flex-direction:column;gap:6px}
+  .compact-body[hidden]{display:none}
+  .compact-body .card-foot{margin-top:2px}
+  @media (prefers-reduced-motion:reduce){ .compact-head .chev{transition:none} }
 
   /* list view */
   .grid.list{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
@@ -227,6 +271,41 @@
   .maker-card .lines{font-size:.8rem;color:var(--faint);font-weight:600;line-height:1.5}
   @media (max-width:760px){ .eq-hero{grid-template-columns:1fr} .eq-hero-body{padding:0 16px 16px} .eq-art{min-height:140px} }
 
+  /* ---------- Equipamentos recolhidos por padrão (só o nome, clique expande) ---------- */
+  .eq-fam-head{
+    appearance:none;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);
+    border-radius:var(--radius);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:13px 16px;cursor:pointer;font:inherit;text-align:left;min-height:52px;
+  }
+  .eq-fam-head:hover{border-color:var(--accent)}
+  .eq-fam-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .eq-fam-title{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .eq-fam-name{font-weight:800;font-size:1.05rem;line-height:1.25}
+  .eq-fam-siglas{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eq-fam-meta{display:flex;align-items:center;gap:10px;flex:none}
+  .eq-fam-count{color:var(--faint);font-size:.8rem;font-weight:700;white-space:nowrap}
+  .eq-fam-head .chev{width:18px;height:18px;flex:none;color:var(--faint);transition:transform .18s ease}
+  .eq-family.fam-expanded .eq-fam-head .chev{transform:rotate(180deg);color:var(--accent)}
+  .eq-fam-body{margin-top:12px}
+  .eq-fam-body[hidden]{display:none}
+  .eq-models{display:flex;flex-direction:column;gap:8px}
+  .eq-card.compact-eq{padding:0;gap:0;overflow:hidden}
+  .eq-compact-head{
+    appearance:none;width:100%;border:none;background:transparent;color:var(--text);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 14px;cursor:pointer;font:inherit;text-align:left;min-height:48px;
+  }
+  .eq-compact-head:hover{background:var(--surface2)}
+  .eq-compact-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .eq-compact-head .chev{width:18px;height:18px;flex:none;color:var(--faint);transition:transform .18s ease}
+  .eq-card.expanded .eq-compact-head .chev,.maker-card.expanded .eq-compact-head .chev{transform:rotate(180deg);color:var(--accent)}
+  .eq-compact-body{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+  .eq-compact-body[hidden]{display:none}
+  .eq-compact-body .eq-card-foot{margin-top:2px}
+  .maker-grid{display:flex;flex-direction:column;gap:8px}
+  .maker-card.compact-maker{padding:0;gap:0;overflow:hidden}
+  @media (prefers-reduced-motion:reduce){ .eq-fam-head .chev,.eq-compact-head .chev{transition:none} }
+
   /* ---------- Info / footer ---------- */
   .info{margin:34px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
   .info h2{margin:0 0 10px;font-size:1.15rem}
@@ -258,6 +337,10 @@
     .brand-mark{width:46px;height:46px}
     .brand-name{font-size:.95rem}
     .grid{grid-template-columns:1fr}
+    .filter-toggle{flex:1 1 100%}
+    .filter-active{max-width:52vw}
+    .filter-controls .seg{flex:1 1 100%}
+    .filter-controls .fav-toggle{flex:1 1 100%;justify-content:center}
     select#catSel{flex:1 1 100%}
     .seg{flex:1}
     .seg button{flex:1;justify-content:center}
@@ -266,7 +349,7 @@
     .stat b{font-size:1.15rem}
     .grid.list .en{display:block;margin-left:0}
   }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .toast{transition:none} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .toast{transition:none} .filter-toggle .chev{transition:none} }
 </style>
 </head>
 <body>
@@ -319,20 +402,30 @@
         <button id="clearQ" type="button" aria-label="Limpar busca">✕</button>
         <span class="kbd" aria-hidden="true">tecla /</span>
       </div>
-      <select id="catSel" aria-label="Filtrar por seção técnica"></select>
-      <div class="seg" role="group" aria-label="Modo de visualização">
-        <button type="button" id="viewCards" aria-pressed="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          Cards
-        </button>
-        <button type="button" id="viewList" aria-pressed="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          Lista
-        </button>
-      </div>
-      <button class="btn fav-toggle" id="favOnly" type="button" aria-pressed="false">★ Só favoritos</button>
+      <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--surface)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="var(--surface)"/></svg>
+        <span class="filter-toggle-label">Filtros</span>
+        <span class="filter-active" id="filterSummary">Todas as seções</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Seções técnicas"></div>
+    <div class="filter-panel" id="filterPanel" hidden>
+      <div class="filter-controls">
+        <select id="catSel" aria-label="Filtrar por seção técnica"></select>
+        <div class="seg" role="group" aria-label="Modo de visualização">
+          <button type="button" id="viewCards" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Cards
+          </button>
+          <button type="button" id="viewList" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Lista
+          </button>
+        </div>
+        <button class="btn fav-toggle" id="favOnly" type="button" aria-pressed="false">★ Só favoritos</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Seções técnicas"></div>
+    </div>
   </div>
 </div>
 
@@ -340,7 +433,7 @@
   <nav class="view-tabs" aria-label="Áreas do aplicativo">
     <button type="button" class="view-tab" id="tabGloss" aria-pressed="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <span><b>Glossário</b><span>364 siglas e termos técnicos</span></span>
+      <span><b>Glossário</b><span>452 siglas e termos técnicos</span></span>
     </button>
     <button type="button" class="view-tab" id="tabEquip" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -351,7 +444,7 @@
   <div id="glossView">
   <div class="result-line">
     <h2 id="resultTitle">Todos os termos</h2>
-    <p id="resultHint">Toque em ★ para favoritar e no ícone de cópia para copiar sigla + definição.</p>
+    <p id="resultHint">Toque na sigla para ver a definição, e toque de novo para recolher.</p>
   </div>
   <div id="results"></div>
   <div class="empty" id="emptyState" hidden>
@@ -362,18 +455,20 @@
 
   <section class="info" aria-labelledby="infoTitle">
     <h2 id="infoTitle">Como usar a bordo e em campo</h2>
-    <p>Digite parte da sigla, do nome em inglês ou uma palavra da definição — a busca é instantânea e ignora acentuação. Use a tecla <strong>/</strong> para saltar direto para a busca e <strong>Esc</strong> para limpar. Favorite com ★ os termos da sua campanha: a lista fica salva neste aparelho e funciona offline. O botão de cópia coloca “SIGLA — Termo: definição” na área de transferência, pronto para colar no relatório, no e-mail ou no WhatsApp.</p>
+    <p>Digite parte da sigla, do nome em inglês ou uma palavra da definição — a busca é instantânea e ignora acentuação. Os termos já começam recolhidos por padrão, mesmo em “Todos” e sem filtro, mostrando só as siglas: toque em um termo para abrir a definição e toque de novo para recolher, assim dá para correr a lista rápido. Use a tecla <strong>/</strong> para saltar direto para a busca e <strong>Esc</strong> para limpar. Favorite com ★ os termos da sua campanha: a lista fica salva neste aparelho e funciona offline. Ao expandir um termo, o botão de cópia coloca “SIGLA — Termo: definição” na área de transferência, pronto para colar no relatório, no e-mail ou no WhatsApp.</p>
     <h3>Instalar para usar offline</h3>
     <p><strong>Android (Chrome/Edge):</strong> toque em “Instalar app” no topo ou no menu ⋮ → “Instalar aplicativo”. <strong>iPhone/iPad (Safari):</strong> toque em Compartilhar e depois em “Adicionar à Tela de Início”. Depois de instalado, o glossário abre sem internet — ideal para sala de survey, passadiço e campo. Se abriu o link pelo navegador interno do LinkedIn, toque em ••• e escolha “Abrir no navegador” antes de instalar.</p>
+    <h3>O que entrou na atualização de dezembro de 2026</h3>
+    <p>Foram <strong>88 termos novos</strong> (de 364 para <strong>452</strong>), cobrindo lacunas das 21 seções: constelações GNSS e XTE, sentenças NMEA que faltavam (GLL, GNS, MWV, XDR, HDM), laser e fotogrametria subsea, metrologia, tie-in e trenching, geoide/elipsoide e formatos (ENC, S-101, GeoJSON), ECDIS/GMDSS/EPIRB, TVU/THU, SOLAS/STCW, ANP/IBAMA e quatro pegadinhas novas (Bank, Channel, Current e Watch). Nos equipamentos, entraram <strong>duas famílias novas</strong> — Inspeção &amp; Imagem Subsea e Metocean &amp; Monitoramento —, <strong>24 modelos</strong> a mais (112 no total) e três fabricantes novos: Voyis, Datawell e AXYS Technologies. Os favoritos já salvos continuam nos mesmos termos.</p>
     <h3>Cuidado com as pegadinhas</h3>
-    <p>A seção 21 reúne siglas com duplo sentido a bordo — MOB, Pitch, Draft, Line, Fix, Sounding, Trim e Heading mudam de significado conforme o contexto (segurança, navegação ou mobilização). Confira sempre a seção do termo antes de usar no relatório.</p>
+    <p>A seção 21 reúne siglas com duplo sentido a bordo — MOB, Pitch, Draft, Line, Fix, Sounding, Trim, Heading, Bank, Channel, Current e Watch mudam de significado conforme o contexto (segurança, navegação ou mobilização). Confira sempre a seção do termo antes de usar no relatório.</p>
   </section>
   </div><!-- /glossView -->
 
   <div id="equipView" hidden>
     <div class="result-line">
       <h2>Equipamentos &amp; Fabricantes</h2>
-      <p id="eqCountLine">Famílias de equipamentos, modelos por fabricante e link oficial para manual / datasheet.</p>
+      <p id="eqCountLine">Famílias e modelos já começam recolhidos, só o nome: toque no nome para expandir e ver descrição, fabricante e link oficial para manual / datasheet.</p>
     </div>
     <div class="stats" role="group" aria-label="Resumo dos equipamentos" style="margin:0 0 16px">
       <div class="stat"><b id="statFam">–</b><span>famílias de equipamento</span></div>
@@ -381,19 +476,31 @@
       <div class="stat"><b id="statMakers">–</b><span>fabricantes</span></div>
       <div class="stat"><b id="statEqShown">–</b><span>modelos visíveis</span></div>
     </div>
-    <div class="eq-toolbar">
+    <div class="eq-filter-wrap">
+    <div class="eq-toolbar" style="margin-bottom:0">
       <div class="search-box" id="eqSearchBox" style="flex:1 1 240px">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
         <input id="eqQ" type="search" placeholder="Buscar modelo, fabricante ou família… (ex.: SeaBat, Kongsberg, ROV)" autocomplete="off" aria-label="Buscar nos equipamentos" style="width:100%;padding:10px 38px 10px 38px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:inherit;font-size:1rem;min-height:46px;outline:none" />
         <button id="eqClearQ" type="button" aria-label="Limpar busca de equipamentos" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);display:none;width:36px;height:36px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:1.05rem;border-radius:8px">✕</button>
       </div>
-      <select id="eqMakerSel" aria-label="Filtrar por fabricante" style="border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:.92rem;padding:8px 10px;min-height:46px;max-width:100%;flex:0 1 280px"></select>
-      <div class="eq-subtabs" role="group" aria-label="Modo da área de equipamentos">
-        <button type="button" id="eqSubModels" aria-pressed="true">Modelos por família</button>
-        <button type="button" id="eqSubMakers" aria-pressed="false">Fabricantes</button>
-      </div>
+      <button class="filter-toggle" id="eqFilterToggle" type="button" aria-expanded="false" aria-controls="eqFilterPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="var(--surface)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2.2" fill="var(--surface)"/></svg>
+        <span class="filter-toggle-label">Filtros</span>
+        <span class="filter-active" id="eqFilterSummary">Todas as famílias</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
     </div>
-    <div class="chips" id="eqChips" role="group" aria-label="Famílias de equipamentos" style="padding-top:0;margin-bottom:14px"></div>
+    <div class="filter-panel" id="eqFilterPanel" hidden>
+      <div class="filter-controls">
+        <select id="eqMakerSel" aria-label="Filtrar por fabricante" style="border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--text);font:inherit;font-weight:600;font-size:.92rem;padding:8px 10px;min-height:46px;max-width:100%"></select>
+        <div class="eq-subtabs" role="group" aria-label="Modo da área de equipamentos">
+          <button type="button" id="eqSubModels" aria-pressed="true">Modelos por família</button>
+          <button type="button" id="eqSubMakers" aria-pressed="false">Fabricantes</button>
+        </div>
+      </div>
+      <div class="chips" id="eqChips" role="group" aria-label="Famílias de equipamentos" style="padding-top:10px"></div>
+    </div>
+    </div>
     <div id="eqResults"></div>
     <div id="makerResults" hidden></div>
     <div class="empty" id="eqEmpty" hidden>
@@ -403,7 +510,7 @@
     </div>
     <section class="info" aria-labelledby="eqInfoTitle">
       <h2 id="eqInfoTitle">Como usar este catálogo</h2>
-      <p>Cada família traz uma <strong>foto real de um equipamento da família</strong> (identificado na legenda), explica <strong>o que ele faz</strong> e onde é usado, e lista os <strong>modelos mais encontrados em campanhas de survey e construção offshore</strong>. Em cada modelo, o botão de documentos abre o <strong>site oficial do fabricante</strong> — onde ficam o manual de operação, o datasheet atual e os arquivos de suporte da versão exata do equipamento; quando o PDF direto do datasheet foi localizado, o botão já abre o próprio PDF. Confira sempre a revisão do documento contra a placa/serial do equipamento a bordo antes de seguir um procedimento.</p>
+      <p>As famílias, os modelos e os fabricantes já começam <strong>recolhidos por padrão, mostrando só o nome</strong> — toque no nome para expandir o resto e toque de novo para recolher. Cada família traz uma <strong>foto real de um equipamento da família</strong> (identificado na legenda), explica <strong>o que ele faz</strong> e onde é usado, e lista os <strong>modelos mais encontrados em campanhas de survey e construção offshore</strong>. Em cada modelo, o botão de documentos abre o <strong>site oficial do fabricante</strong> — onde ficam o manual de operação, o datasheet atual e os arquivos de suporte da versão exata do equipamento; quando o PDF direto do datasheet foi localizado, o botão já abre o próprio PDF. Confira sempre a revisão do documento contra a placa/serial do equipamento a bordo antes de seguir um procedimento.</p>
       <p>Termo do glossário que é equipamento tem o botão <strong>Ver modelos →</strong> no card: ele traz você direto para a família correspondente aqui. E cada família tem o caminho de volta — <strong>Ver no glossário</strong> — para a definição da sigla.</p>
     </section>
   </div>
@@ -860,7 +967,96 @@ var DATA = [
 ["Draft ⚡","Draft (duplo sentido)","Draft pode ser: (1) calado da embarcação; (2) rascunho de documento (“draft report”); (3) corrente de ar. Relatório “em draft” não tem nada a ver com a quilha.",20],
 ["Sounding ⚡","Sounding (duplo sentido)","Sounding pode ser: (1) sondagem batimétrica (profundidade medida); (2) sondagem de tanque (nível de líquido); (3) ato de soar a buzina/sinal. O setor define o significado.",20],
 ["Trim ⚡","Trim (duplo sentido)","Trim pode ser: (1) compasso longitudinal da embarcação (diferença de calado proa-popa); (2) ajuste fino de um parâmetro/sensor; (3) acabamento. Em offsets, trim é atitude; em software, é ajuste.",20],
-["Heading ⚡","Heading (duplo sentido)","Heading pode ser: (1) aproamento da embarcação em graus; (2) título/cabeçalho de documento ou tabela. “Check the heading” no passadiço é gyro; no relatório, é formatação.",20]
+["Heading ⚡","Heading (duplo sentido)","Heading pode ser: (1) aproamento da embarcação em graus; (2) título/cabeçalho de documento ou tabela. “Check the heading” no passadiço é gyro; no relatório, é formatação.",20],
+/* --- Atualização dez/2026: termos acrescentados (ids antigos preservados) --- */
+["Galileo","Galileo (European GNSS)","Constelação europeia de navegação por satélite. Receptores multiconstelação somam Galileo ao GPS/GLONASS para mais satélites, melhor geometria e redundância quando uma constelação degrada.",0],
+["BeiDou","BeiDou Navigation Satellite System","Constelação chinesa de navegação por satélite, global desde 2020. Entra na solução multiconstelação dos receptores modernos junto a GPS, GLONASS e Galileo.",0],
+["DGPS","Differential GPS","GPS com correção diferencial de uma estação de referência conhecida, transmitida por rádio, satélite ou internet. Tira o erro de metros do GPS autônomo para a casa do metro/decímetro — o antecessor direto do RTK e do PPP offshore.",0],
+["GDOP","Geometric Dilution of Precision","Diluição geométrica total da precisão: combina HDOP, VDOP e o tempo (TDOP) num índice só da qualidade da geometria dos satélites. GDOP alto = satélites mal distribuídos = posição menos confiável, mesmo com sinal forte.",0],
+["Girobússola","Gyrocompass","Bússola giroscópica que encontra o norte verdadeiro pela rotação da Terra, sem depender de magnetismo nem de GNSS. É a referência de heading do passadiço e alimenta DP, radar e ECDIS; o survey confere o gyro contra o heading GNSS/inercial no Gyro Cal.",0],
+["XTE","Cross-Track Error","Erro transversal: distância perpendicular entre a embarcação (ou o towfish) e a linha planejada. É o número que o timoneiro/DP persegue para manter a linha de survey — XTE crescente em linha reta denuncia corrente lateral ou layback mal modelado.",0],
+["Baud Rate","Baud Rate (taxa de transmissão serial)","Velocidade da comunicação serial, em símbolos por segundo — no NMEA clássico, 4.800 bps; em gyro e MRU modernos, 9.600 a 115.200. Baud errado nos dois lados = caracteres ilegíveis ou silêncio total na porta.",1],
+["Ethernet","Ethernet (IEEE 802.3)","Rede cabeada que interliga aquisição, sensores, switches e computadores a bordo (100 Mbps a 10 Gbps). Hoje a maioria dos sensores de survey fala Ethernet/UDP; o serial sobrevive nos equipamentos legados e nas saídas NMEA.",1],
+["PoE","Power over Ethernet","Alimentação elétrica pelo próprio cabo de rede. Permite ligar câmeras, rádios e sensores de convés com um cabo só, sem fonte local — conferir o padrão (802.3af/at/bt) e o orçamento de potência do switch.",1],
+["Fibra Óptica","Optical Fiber","Cabo de vidro que transporta dados por luz: imune a interferência eletromagnética, com alcance de quilômetros e banda enorme. É o meio do umbilical de ROV, de links entre racks e de redes de fundo; exige cuidado com raio de curvatura e limpeza dos conectores.",1],
+["VSAT","Very Small Aperture Terminal","Antena parabólica estabilizada de comunicação via satélite da embarcação. É por ela (ou por constelações de órbita baixa) que descem correções, sobem relatórios e o escritório acompanha a campanha em tempo quase real.",1],
+["Modbus","Modbus (protocolo industrial)","Protocolo industrial clássico para ler registradores de sensores, PLCs, guinchos e sistemas de potência (serial RTU ou TCP/IP). Aparece a bordo na integração de equipamentos de convés e de máquinas com o sistema de aquisição.",1],
+["GLL","Geographic Position – Latitude/Longitude (NMEA)","Sentença NMEA com latitude, longitude, hora UTC e status da posição. Versão enxuta do GGA, ainda pedida por equipamentos antigos que só precisam de posição.",2],
+["GNS","GNSS Fix Data (NMEA)","Sucessora multiconstelação do GGA: posição, modo de solução por constelação, satélites usados, HDOP e altitude. É a sentença que receptores modernos recomendam no lugar do GGA quando há Galileo/BeiDou na solução.",2],
+["MWV","Wind Speed and Angle (NMEA)","Sentença NMEA de vento: ângulo e velocidade, relativos ou verdadeiros. Alimenta o DP e o registro metocean da embarcação — conferir se o ângulo é relativo à proa ou verdadeiro antes de usar.",2],
+["XDR","Transducer Measurement (NMEA)","Sentença NMEA genérica de medição de transdutor: temperatura, pressão, umidade, ângulos e o que mais o fabricante inventar, com tipo, valor, unidade e nome do sensor. Poderosa e perigosa: o significado depende do manual de cada equipamento.",2],
+["HDM","Heading – Magnetic (NMEA)","Sentença NMEA de aproamento magnético, típica de bússolas magnéticas e fluxgates. Não confundir com HDT (heading verdadeiro): misturar os dois injeta o erro da declinação magnética direto nos dados.",2],
+["Altímetro Acústico","Acoustic Altimeter","Sensor que mede a distância até o fundo (ou até uma estrutura) com um ping vertical. No ROV/AUV, é ele que mantém a altitude de voo sobre o fundo durante inspeção e levantamento.",3],
+["Gradiômetro","Gradiometer (magnetic)","Par de magnetômetros separados por distância conhecida que mede o gradiente do campo magnético. Cancela a variação natural do campo e realça alvos ferrosos próximos — configuração preferida em busca de UXO e cabos enterrados.",3],
+["Fotogrametria Subsea","Subsea Photogrammetry","Reconstrução 3D de estruturas e do fundo a partir de fotos sobrepostas tiradas por ROV/AUV, com escala de lasers ou alvos conhecidos. Gera nuvem de pontos e modelo texturizado para inspeção, metrologia e gêmeo digital.",3],
+["Laser Subsea","Subsea Laser Scanner","Scanner a laser (LiDAR submarino) montado em ROV/AUV que gera nuvem de pontos milimétrica de estruturas, spools e danos. Complementa o multibeam onde a resolução acústica não basta — alcance curto e água turva limitam o uso.",3],
+["Turbidímetro","Turbidity Sensor","Sensor óptico que mede a turbidez (material em suspensão) da água. Usado em monitoramento ambiental de dragagem e lançamento, e para explicar por que a câmera e o laser do ROV enxergam mal naquele trecho.",3],
+["Thruster","Thruster (propulsor)","Propulsor elétrico ou hidráulico que move e posiciona ROV, AUV e embarcação DP. Num ROV, a disposição dos thrusters define o que ele consegue fazer: voar lateral, segurar posição contra corrente, apontar a câmera sem girar o corpo.",4],
+["Manipulador","Manipulator (ROV arm)","Braço robótico do ROV, de funções simples (abre/fecha, gira) aos de 7 funções com controle de força. É a mão que opera válvulas, conecta flying leads, coleta amostras e segura o sensor no ponto de medição.",4],
+["Skid","Skid (módulo de sensores do ROV)","Estrutura acoplada sob o ROV com o pacote da missão: multibeam, laser, CP, metrologia ou tooling. Trocar o skid muda a função do veículo sem trocar o veículo — e muda peso, flutuabilidade e offsets, que precisam ser recadastrados.",4],
+["ROV Residente","Resident ROV","ROV que mora no fundo, em garagem subsea com energia e comunicação, operado de terra ou da plataforma sem embarcação de apoio permanente. Inspeção sob demanda, sem mobilizar navio para cada mergulho.",4],
+["Metrologia Subsea","Subsea Metrology","Medição precisa de distâncias e ângulos entre hubs/flanges para fabricar o spool que vai conectar duas estruturas. Erro de metrologia vira spool que não encaixa — por isso ela combina LBL, USBL, fotogrametria e laser com orçamento de incerteza fechado.",5],
+["Tie-in","Tie-in (interligação subsea)","Conexão final entre duto, spool/jumper e estrutura (PLEM, manifold, ANM), feita por ROV com conectores, flanges ou soldagem hiperbárica. É o momento em que o sistema vira um sistema só — e o survey confirma posição e alinhamento antes e depois.",5],
+["Trenching","Trenching (abertura de vala)","Enterramento de duto ou cabo em vala aberta por jateamento, arado (plough) ou cortador mecânico, para proteção contra pesca, âncoras e gelo. O levantamento as-trenched confirma profundidade de cobertura (DoC) ao longo da rota.",5],
+["Pre-lay Survey","Pre-lay Survey (levantamento pré-lançamento)","Levantamento da rota antes do lançamento do duto/cabo: batimetria, SSS, SBP e magnetometria para confirmar que o corredor está livre, sem UXO, destroços ou feições que exijam desvio ou preparação do fundo.",5],
+["Post-lay Survey","Post-lay Survey (levantamento pós-lançamento)","Levantamento logo após o lançamento, para registrar a posição as-laid, vãos livres, cobertura e danos. É a prova de como o duto/cabo ficou — e a base de qualquer discussão posterior sobre o que mudou.",5],
+["Geoide","Geoid","Superfície equipotencial da gravidade que aproxima o nível médio do mar prolongado sob os continentes. A diferença entre geoide e elipsoide (ondulação geoidal) é o que separa altura elipsoidal do GNSS de altitude/cota referida ao nível do mar.",6],
+["Elipsoide","Ellipsoid (reference)","Superfície matemática achatada nos polos que aproxima a Terra e sobre a qual se calculam latitude, longitude e altura do GNSS (ex.: elipsoide do WGS84/SIRGAS2000). Altura elipsoidal não é profundidade nem cota — falta o geoide e a maré no caminho.",6],
+["ENC","Electronic Navigational Chart","Carta náutica eletrônica vetorial oficial (padrão S-57, migrando para S-101), exibida no ECDIS. É a carta de navegação da embarcação — não substitui o levantamento de survey, mas o survey frequentemente atualiza o que vai para ela.",6],
+["S-101","IHO S-101 ENC Product Specification","Especificação de carta eletrônica da nova geração S-100, sucessora do S-57. Traz feições mais ricas e atualizações mais flexíveis; convive com o S-57 durante a transição das cartas oficiais.",6],
+["GeoJSON","GeoJSON","Formato aberto de dados geográficos em texto JSON (pontos, linhas, polígonos com atributos). O formato de troca mais simples entre GIS, web e scripts — ótimo para rotas, alvos e áreas, ruim para nuvens de pontos grandes.",6],
+["Shapefile","Shapefile (ESRI)","Formato vetorial clássico de GIS (.shp + .shx + .dbf + .prj). Ainda onipresente em entregas de rota, áreas e alvos — e ainda capaz de perder o sistema de coordenadas se o .prj ficar para trás na cópia.",6],
+["KML","Keyhole Markup Language","Formato geográfico do Google Earth (.kml/.kmz) para pontos, linhas e polígonos com estilo. Útil para mostrar rota e alvos a quem não tem GIS — não é formato de entrega técnica nem guarda precisão de survey.",6],
+["Nuvem de Pontos","Point Cloud","Conjunto denso de pontos 3D (x, y, z e atributos) gerado por multibeam, LiDAR ou laser subsea. É a matéria-prima da batimetria e da inspeção 3D: grade, TIN e modelo são derivações dela — quem guarda a nuvem, guarda o levantamento.",6],
+["ECDIS","Electronic Chart Display and Information System","Sistema oficial de carta eletrônica do passadiço, com ENC, posição GNSS, radar e AIS integrados. Substitui a carta de papel nas embarcações SOLAS — e é onde a tripulação enxerga o mundo que o survey mapeou.",7],
+["GMDSS","Global Maritime Distress and Safety System","Sistema global de socorro e segurança marítima: rádios, EPIRB, SART e procedimentos padronizados de emergência. É a rede que garante que um pedido de socorro seja ouvido em qualquer oceano.",7],
+["EPIRB","Emergency Position Indicating Radio Beacon","Boia de emergência que, ao flutuar ou ser acionada, transmite a identidade e a posição da embarcação por satélite para a busca e salvamento. Fica em suporte com liberação hidrostática — e com bateria e registro dentro da validade.",7],
+["LOA","Length Overall","Comprimento total da embarcação, da extremidade da proa à da popa. Entra em atracação, dique, especificação de mobilização e na conversa com o porto — não confundir com comprimento entre perpendiculares.",7],
+["Lastro","Ballast","Água (ou peso) embarcada nos tanques para controlar calado, trim e estabilidade. Operação de lastro muda calado e offsets do survey: sondagem feita durante transferência de lastro nasce com erro de draft.",7],
+["Estação Total","Total Station","Instrumento topográfico que mede ângulos e distâncias a prisma, com precisão milimétrica. É a ferramenta do dimensional control em terra e no convés: offsets de antenas, sensores e referências da embarcação nascem dela.",8],
+["Alinhamento","Alignment (sensor alignment)","Orientação angular de um sensor em relação aos eixos da embarcação/veículo (roll, pitch e heading de montagem). Medido no patch test e no USBL Cal, gravado no software — alinhamento errado vira erro sistemático em todos os dados.",8],
+["Orçamento de Incerteza","Uncertainty Budget","Conta organizada de todas as fontes de erro de uma medição (posição, atitude, som, maré, alinhamento) combinadas no TPU. É o que separa “acho que está bom” de “está dentro da ordem IHO especificada, e aqui está a prova”.",8],
+["SIT","System Integration Test","Teste de integração do sistema completo já montado — sensores, rede, software e energia trabalhando juntos, antes do FAT/SAT formal ou da mobilização. É onde incompatibilidade de versão e de cabo aparece enquanto ainda dá tempo.",9],
+["Punch List","Punch List (lista de pendências)","Lista formal de pendências encontradas em inspeção, teste ou entrega, com responsável e prazo para fechar cada item. Campanha sem punch list fechada é campanha que volta para cobrar depois.",9],
+["Comissionamento","Commissioning","Processo de colocar um sistema em operação de forma verificada: testes, calibrações, documentação e aceite item a item. Vai além de ligar o equipamento — prova que ele faz o que a especificação pede, no ambiente real.",9],
+["6DoF","Six Degrees of Freedom","Os seis movimentos de um corpo rígido: três translações (surge, sway, heave) e três rotações (roll, pitch, yaw). Toda compensação de movimento do survey é, no fundo, medir e desfazer esses seis graus.",10],
+["Banda","List (inclinação transversal)","Inclinação transversal permanente da embarcação, por distribuição de peso ou avaria — diferente do roll, que é o balanço oscilante. Banda não corrigida entra como viés de roll em todos os sensores alinhados ao casco.",10],
+["Comprimento de Pulso","Pulse Length","Duração do ping acústico emitido. Pulso curto resolve melhor alvos próximos e a profundidade; pulso longo carrega mais energia e alcança mais longe, borrando a resolução. É o compromisso básico de qualquer sonar.",11],
+["Largura de Banda","Bandwidth","Faixa de frequências do sinal acústico (ou de um canal de comunicação). Banda larga permite pulso comprimido (chirp) com resolução fina e boa energia — é o truque por trás do SBP chirp e dos multibeam modernos.",11],
+["Perda de Transmissão","Transmission Loss","Queda da intensidade do som ao se propagar na água, por espalhamento geométrico e absorção. Define o alcance útil do sonar: frequência alta resolve melhor, mas perde energia rápido e alcança menos.",11],
+["Lei de Snell","Snell's Law (refração acústica)","Lei que descreve como o raio sonoro muda de direção ao atravessar camadas de água com velocidades do som diferentes. É a física por trás da refração que curva os feixes externos do multibeam quando o SVP está desatualizado.",11],
+["Duto Flexível","Flexible Pipe / Riser","Duto de camadas de aço e polímero que flexiona sem colapsar, usado como riser e flowline em águas profundas. Lançado de carretel por embarcação PLSV, com raio mínimo de curvatura e tração controlados durante todo o lançamento.",12],
+["Estaca de Sucção","Suction Pile / Suction Anchor","Cilindro de aço cravado no fundo por sucção (bombeia-se a água de dentro e a pressão do mar o empurra para baixo). Funda manifolds, PLETs e amarrações sem martelo de cravação — instalação silenciosa e removível.",12],
+["Flying Lead","Flying Lead (HFL/EFL)","Cabo hidráulico (HFL) ou elétrico (EFL) curto, lançado e conectado por ROV entre umbilical, manifold e ANM. É a última milha do controle subsea — e um dos itens que o ROV mais conecta e desconecta em intervenção.",12],
+["Ânodo de Sacrifício","Sacrificial Anode","Bloco de liga mais ativa (zinco/alumínio) ligado à estrutura para corroer no lugar dela, parte do sistema de proteção catódica (CP). Inspeção de ânodo consumido além do limite é achado clássico de GVI/CVI.",12],
+["Pigging","Pigging (passagem de pig)","Passagem de um dispositivo (pig) por dentro do duto, empurrado pelo fluido, para limpar, calibrar ou inspecionar a parede interna. O survey acompanha a operação e localiza o pig acusticamente quando ele para onde não devia.",12],
+["Linha de Fundeio","Mooring Line","Conjunto de amarra, cabo de aço ou sintético que liga a embarcação/unidade à âncora. Em ancoragem de survey e construção, o padrão das linhas (anchor pattern) e a tensão em cada uma definem a posição que o sistema consegue segurar.",13],
+["Âncora de Arraste","Drag Anchor","Âncora que crava ao ser arrastada pelo fundo, enterrando a unha no sedimento. Exige solo adequado e distância de arraste para assentar — o AHTS lança, traciona para provar a pega e o survey registra a posição final.",13],
+["Weather Window","Weather Window (janela de tempo)","Período previsto em que vento, onda e corrente ficam dentro dos limites da operação por tempo suficiente para executá-la inteira, com margem. Operação offshore se planeja de janela em janela — e se cancela quando ela fecha.",14],
+["Hindcast","Hindcast (reanálise metocean)","Reconstrução do clima passado (vento, onda, corrente) rodando modelo com dados históricos, para estatísticas de projeto e planejamento. É o passado calculado que alimenta critério de operação e estudo de rota.",14],
+["Espectro de Ondas","Wave Spectrum","Distribuição da energia das ondas por frequência e direção, medida por boia ou ADCP com onda. Dele saem Hs, Tp e direção — e é ele que diz se o mar é swell longo, mar de vento curto ou os dois brigando.",14],
+["Boia Metocean","Metocean Buoy","Boia fundeada com sensores de vento, onda, corrente, pressão e temperatura, transmitindo por satélite/rádio. É a testemunha independente das condições no local — usada para liberar operação, calibrar previsão e registrar o que realmente aconteceu.",14],
+["AHC","Active Heave Compensation","Compensação ativa de heave: guincho/guindaste que sobe e desce em oposição ao movimento da embarcação para manter a carga parada em relação ao fundo. É o que permite pousar estrutura e conectar equipamento sem bater no fundo a cada onda.",15],
+["SWL","Safe Working Load","Carga máxima segura de trabalho de um acessório de içamento (eslinga, manilha, guincho), marcada na peça e no certificado. Também aparece como WLL (working load limit). Ultrapassar SWL não é coragem, é não conformidade.",15],
+["Tag Line","Tag Line (cabo de guia)","Cabo amarrado à carga suspensa, segurado pela equipe de convés para controlar giro e balanço sem pôr a mão na carga. Simples, barato e a diferença entre pouso controlado e carga girando sobre o convés.",15],
+["Eslinga","Sling","Laço de cabo de aço, corrente ou cinta sintética usado para içar carga, com SWL próprio conforme configuração e ângulo das pernas. Ângulo aberto demais multiplica a tensão — a tabela da eslinga manda, não o otimismo.",15],
+["TVU","Total Vertical Uncertainty","Incerteza vertical total da sondagem, combinando maré, draft, heave, som e medição, com nível de confiança definido (geralmente 95%). É o número comparado ao limite da ordem IHO S-44 para aprovar o levantamento.",16],
+["THU","Total Horizontal Uncertainty","Incerteza horizontal total da posição de cada sondagem/feição, combinando GNSS, atitude, alinhamento e acústica. Junto com o TVU, forma o TPU que acompanha o dado no BAG e no relatório de QC.",16],
+["Cobertura Total","Full Coverage (seafloor coverage)","Cobertura de 100% do fundo da área com dados válidos, sem holidays, exigida nas ordens mais altas do S-44 e em rotas críticas. Consegue-se com recobrimento (overlap) generoso entre linhas — e se prova com o mapa de cobertura.",16],
+["Menor Profundidade","Least Depth","A menor profundidade sobre uma feição (rocha, destroço, objeto), referida ao datum de redução. Para navegação, é o número que importa: o navio bate no ponto mais raso, não na profundidade média.",16],
+["SOLAS","Safety of Life at Sea (convenção)","Convenção internacional da IMO sobre segurança da vida no mar: construção, equipamentos salva-vidas, radiocomunicação, navegação e gestão de segurança das embarcações. É a lei-mãe por trás de boa parte da rotina de segurança a bordo.",17],
+["STCW","Standards of Training, Certification and Watchkeeping","Convenção da IMO que padroniza formação, certificação e serviço de quarto dos marítimos. Define quem pode exercer cada função a bordo e com quais certificados — inclusive os de segurança básica.",17],
+["Espaço Confinado","Confined Space","Ambiente com entrada/saída limitada e ventilação deficiente (tanque, porão, void) onde atmosfera perigosa pode se formar. Entrada só com permissão, medição de gases, vigia e plano de resgate — sem exceção por pressa.",17],
+["ANP","Agência Nacional do Petróleo, Gás Natural e Biocombustíveis","Agência reguladora brasileira do setor de petróleo e gás. Autoriza e fiscaliza exploração e produção offshore — boa parte das campanhas de survey no Brasil existe porque um contrato ANP exige o dado.",18],
+["IBAMA","Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis","Órgão federal de licenciamento e fiscalização ambiental. Levantamentos sísmicos e operações offshore no Brasil dependem de licença ambiental do IBAMA, com condicionantes que afetam janela, área e monitoramento de fauna.",18],
+["Party Chief","Party Chief (chefe da equipe de survey)","Responsável pela equipe e pela entrega do levantamento a bordo: plano, qualidade, prazos, segurança e a conversa com o cliente. É quem assina que o dado serve para o fim contratado.",19],
+["Client Rep","Client Representative","Representante do cliente embarcado para acompanhar a operação, conferir procedimento e qualidade e aceitar (ou não) o trabalho em nome de quem contratou. Relatório diário e punch list passam por ele.",19],
+["Route Survey","Route Survey (levantamento de rota)","Levantamento do corredor por onde passará duto ou cabo: batimetria, geofísica e magnetometria para escolher o traçado, achar obstáculos e projetar enterramento e proteção. Precede o pre-lay e alimenta o projeto inteiro.",19],
+["Site Survey","Site Survey (levantamento de locação)","Levantamento detalhado da área onde uma estrutura, poço ou unidade será instalada: fundo, sedimento raso, perigos rasos (shallow hazards) e condições de fundação. É o mapa que diz se dá para pousar ali — e o que pode dar errado.",19],
+["Bank ⚡","Bank (duplo sentido)","Bank pode ser: (1) margem de rio/canal; (2) banco de areia submerso (sandbank), perigo de encalhe; (3) banco financeiro, em documento comercial. Em carta e relatório de survey, quase sempre é margem ou banco de areia.",20],
+["Channel ⚡","Channel (duplo sentido)","Channel pode ser: (1) canal de navegação dragado/sinalizado; (2) canal acústico de transponder (channel do USBL/LBL); (3) canal de comunicação/rádio. “Change the channel” a bordo pode ser rádio ou transponder — confirme antes de mexer.",20],
+["Current ⚡","Current (duplo sentido)","Current pode ser: (1) corrente oceânica (o que o ADCP mede); (2) corrente elétrica (o que o megger e o multímetro medem); (3) atual/vigente, em documento (“current revision”). O instrumento na mão de quem fala decide o significado.",20],
+["Watch ⚡","Watch (duplo sentido)","Watch pode ser: (1) quarto de serviço (watch de 00h às 06h, watchkeeper); (2) relógio de pulso; (3) vigiar/observar (“watch the cable”). Escala de watch é escala de turno — ninguém está distribuindo relógio.",20]
 ];
 
 /* ============ Estado (favoritos, tema e vista salvos neste aparelho) ============ */
@@ -877,6 +1073,10 @@ var state = {
   favOnly: false,
   view: lsGet(LS_VIEW, "cards") === "list" ? "list" : "cards"
 };
+/* Termos expandidos (só na sessão, por id). Todos os termos começam recolhidos
+   por padrão, mesmo em "Todos" e sem filtro: só a sigla fica visível. */
+var expandedTerms = {};
+function isCompactList(){ return true; }
 
 /* ============ Tema: começa no escuro naval; respeita escolha salva ============ */
 var themeBtn = document.getElementById("themeBtn");
@@ -933,6 +1133,28 @@ function toast(msg){
   toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
 }
 
+/* ============ Painel de filtros recolhível (fechado por padrão) ============ */
+var filterToggle = document.getElementById("filterToggle");
+var filterPanel = document.getElementById("filterPanel");
+var filterSummary = document.getElementById("filterSummary");
+function setFilterPanel(open){
+  filterPanel.hidden = !open;
+  filterToggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+filterToggle.addEventListener("click", function(){ setFilterPanel(filterPanel.hidden); });
+function updateFilterSummary(){
+  var label, active;
+  if (state.favOnly){ label = "★ Favoritos"; active = true; }
+  else if (state.cat === "all"){ label = "Todas as seções"; active = false; }
+  else { label = (state.cat + 1) + ". " + CATS[state.cat]; active = true; }
+  filterSummary.textContent = label;
+  filterToggle.classList.toggle("has-active", active);
+  filterToggle.setAttribute("aria-label", "Filtros do glossário: " + label + ". " + (filterPanel.hidden ? "Abrir filtros" : "Fechar filtros"));
+}
+function collapseFiltersOnMobile(){
+  if (window.innerWidth < 760 && !filterPanel.hidden) setFilterPanel(false);
+}
+
 /* ============ Dropdown + chips de seções ============ */
 function buildFilters(){
   var opts = '<option value="all">Todas as seções (21)</option><option value="fav">★ Meus favoritos</option>';
@@ -959,16 +1181,21 @@ function syncFilterUI(){
   document.getElementById("favOnly").setAttribute("aria-pressed", state.favOnly ? "true" : "false");
   var cfc = document.getElementById("chipFavCount");
   if (cfc) cfc.textContent = favCount();
+  updateFilterSummary();
 }
 function setCategory(v){
   if (v === "fav"){ state.favOnly = true; state.cat = "all"; }
   else { state.favOnly = false; state.cat = v === "all" ? "all" : parseInt(v, 10); }
+  expandedTerms = {};
   syncFilterUI(); render();
+  collapseFiltersOnMobile();
 }
 catSel.addEventListener("change", function(){ setCategory(catSel.value); });
 document.getElementById("favOnly").addEventListener("click", function(){
   if (state.favOnly){ state.favOnly = false; } else { state.favOnly = true; state.cat = "all"; }
+  expandedTerms = {};
   syncFilterUI(); render();
+  collapseFiltersOnMobile();
 });
 
 /* ============ Busca ============ */
@@ -990,7 +1217,7 @@ document.addEventListener("keydown", function(e){
 });
 document.getElementById("resetFilters").addEventListener("click", function(){
   qInput.value = ""; state.q = ""; searchBox.classList.remove("has-text");
-  state.favOnly = false; state.cat = "all"; syncFilterUI(); render(); qInput.focus();
+  state.favOnly = false; state.cat = "all"; expandedTerms = {}; syncFilterUI(); render(); qInput.focus();
 });
 
 /* ============ Vista Cards / Lista ============ */
@@ -1029,23 +1256,40 @@ function highlight(text, query){
 var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
-function cardHtml(t){
-  var isFav = !!favs[t.id];
-  var q = state.q;
-  return '<article class="card" data-id="' + t.id + '">' +
-    '<div class="card-main">' +
-      '<div class="card-top"><span class="sigla">' + highlight(t.sigla, q) + '</span></div>' +
-      '<div class="en">' + highlight(t.en, q) + '</div>' +
-      '<p class="def">' + highlight(t.def, q) + '</p>' +
-    '</div>' +
-    '<div class="card-foot">' +
+var CHEV_SVG = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+function cardFootHtml(t, isFav){
+  return '<div class="card-foot">' +
       '<span class="cat-tag">' + (t.cat + 1) + '. ' + escapeHtml(CATS[t.cat]) + '</span>' +
       '<span class="actions" style="display:flex;gap:6px;align-items:center">' +
         (EQUIP_MAP[t.sigla.replace(" ⚡","")] ? '<button type="button" class="equip-link-btn" data-equip="' + EQUIP_MAP[t.sigla.replace(" ⚡","")] + '" title="Ver modelos e fabricantes deste equipamento">Ver modelos →</button>' : '') +
         '<button type="button" class="icon-btn copy-btn" data-copy="' + t.id + '" aria-label="Copiar ' + escapeHtml(t.sigla) + ' com definição" title="Copiar sigla + definição">' + COPY_SVG + '</button>' +
         '<button type="button" class="icon-btn star-btn" data-fav="' + t.id + '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="Favoritar ' + escapeHtml(t.sigla) + '" title="Favoritar">★</button>' +
       '</span>' +
+    '</div>';
+}
+function cardHtml(t){
+  var isFav = !!favs[t.id];
+  var q = state.q;
+  if (isCompactList()){
+    var open = !!expandedTerms[t.id];
+    return '<article class="card compact-card' + (open ? ' expanded' : '') + '" data-id="' + t.id + '">' +
+      '<button type="button" class="compact-head" data-expand="' + t.id + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="term-body-' + t.id + '" aria-label="' + escapeHtml(t.sigla.replace(" ⚡","")) + (open ? ' — recolher definição' : ' — ver definição') + '">' +
+        '<span class="sigla">' + highlight(t.sigla, q) + '</span>' + CHEV_SVG +
+      '</button>' +
+      '<div class="compact-body" id="term-body-' + t.id + '"' + (open ? '' : ' hidden') + '>' +
+        '<div class="en">' + highlight(t.en, q) + '</div>' +
+        '<p class="def">' + highlight(t.def, q) + '</p>' +
+        cardFootHtml(t, isFav) +
+      '</div>' +
+    '</article>';
+  }
+  return '<article class="card" data-id="' + t.id + '">' +
+    '<div class="card-main">' +
+      '<div class="card-top"><span class="sigla">' + highlight(t.sigla, q) + '</span></div>' +
+      '<div class="en">' + highlight(t.en, q) + '</div>' +
+      '<p class="def">' + highlight(t.def, q) + '</p>' +
     '</div>' +
+    cardFootHtml(t, isFav) +
   '</article>';
 }
 
@@ -1064,6 +1308,8 @@ function render(){
   else if (state.cat !== "all") titleEl.textContent = (state.cat + 1) + ". " + CATS[state.cat];
   else if (nq) titleEl.textContent = "Resultados da busca";
   else titleEl.textContent = "Todos os termos";
+  var compact = isCompactList();
+  document.getElementById("resultHint").textContent = "Lista recolhida: toque na sigla para ver a definição, e toque de novo para recolher.";
 
   emptyEl.hidden = filtered.length > 0;
   if (!filtered.length){ resultsEl.innerHTML = ""; return; }
@@ -1078,9 +1324,22 @@ function render(){
     if (showHeads){
       html += '<div class="cat-head"><span class="num">' + String(Number(ci) + 1).padStart(2, "0") + '</span><h3>' + escapeHtml(CATS[ci]) + '</h3><span>' + list.length + (list.length === 1 ? " termo" : " termos") + '</span></div>';
     }
-    html += '<div class="grid' + (state.view === "list" ? " list" : "") + '">' + list.map(cardHtml).join("") + '</div></section>';
+    html += '<div class="grid' + (state.view === "list" ? " list" : "") + (compact ? " compact" : "") + '">' + list.map(cardHtml).join("") + '</div></section>';
   });
   resultsEl.innerHTML = html;
+
+  resultsEl.querySelectorAll("[data-expand]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-expand");
+      var card = btn.closest(".compact-card");
+      var body = document.getElementById("term-body-" + id);
+      var open = !expandedTerms[id];
+      if (open){ expandedTerms[id] = true; } else { delete expandedTerms[id]; }
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (body) body.hidden = !open;
+      if (card) card.classList.toggle("expanded", open);
+    });
+  });
 
   resultsEl.querySelectorAll("[data-fav]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -1164,7 +1423,10 @@ var MAKERS = {
 "LinkQuest":["https://www.link-quest.com/","EUA","DVLs, ADCPs e modems acústicos para navegação e comunicação subsea.","FlowQuest · TrackLink · modems UWM"],
 "XOcean":["https://xocean.com/","Irlanda","Operadora de USVs de baixo carbono para batimetria e geofísica sem tripulação embarcada.","XO-450 USV"],
 "Saildrone":["https://www.saildrone.com/","EUA","USVs autônomos movidos a vento e solar para missões oceânicas longas de batimetria e metocean.","Surveyor · Voyager · Explorer"],
-"Maritime Robotics":["https://www.maritimerobotics.com/","Noruega","USVs compactos para batimetria e monitoramento em águas costeiras e interiores.","Otter · Mariner"]
+"Maritime Robotics":["https://www.maritimerobotics.com/","Noruega","USVs compactos para batimetria e monitoramento em águas costeiras e interiores.","Otter · Mariner"],
+"Voyis":["https://voyis.com/insight-laser-scanners/","Canadá","Scanners a laser submarinos e sistemas ópticos de imagem para ROV/AUV: nuvem de pontos milimétrica, fotogrametria e gêmeo digital de ativos subsea.","Insight Pro / Micro / Nano · Observer · Discovery"],
+"Datawell":["https://datawell.nl/wp-content/uploads/2022/08/datawell_brochure_dwr-mk3_b-09-11.pdf","Holanda","Boias de onda Directional Waverider, referência mundial em medição direcional de ondas para metocean, portos e pesquisa.","Directional Waverider DWR-MkIII · DWR4 · DWR-G"],
+"AXYS Technologies":["https://axys.com/watchkeeper-metocean-buoy/","Canadá","Boias e sistemas metocean completos (onda, vento, corrente e qualidade da água) para energia offshore, portos e monitoramento ambiental.","WatchKeeper · TRIAXYS · WindSentinel FLiDAR"]
 };
 /* Família: siglas ligadas ao glossário, o que faz, uso típico, modelos [nome, fabricante, nota, especificação resumida] */
 var FAMILIES = [
@@ -1178,7 +1440,8 @@ var FAMILIES = [
 ["Sonic 2024","R2Sonic","Multibeam de banda larga muito popular em survey costeiro e portuário.","170–450 kHz · leque 10°–160° · águas rasas/médias"],
 ["Sonic 2022","R2Sonic","Versão compacta do 2024 para embarcações menores e águas rasas.","170–450 kHz · footprint pequeno"],
 ["iWBMS","NORBIT","Multibeam com INS integrado no mesmo conjunto — instalação rápida em lancha e USV.","400 kHz nominal · INS embutido · curva de aprendizado curta"],
-["6205s","EdgeTech","Sistema combinado: multibeam + side scan no mesmo sonar, para batimetria com imagem.","230/550 kHz · MBES + SSS simultâneos"]]},
+["6205s","EdgeTech","Sistema combinado: multibeam + side scan no mesmo sonar, para batimetria com imagem.","230/550 kHz · MBES + SSS simultâneos"],
+["iWBMSe","NORBIT","Versão estendida do iWBMS, com INS integrado e maior alcance para embarcações e USVs de survey.","MBES + INS no mesmo conjunto · águas rasas e médias"]]},
 {id:"sbes",name:"Ecobatímetro de Feixe Único — SBES",siglas:"SBES · DBT · DPT",what:"Mede uma profundidade por vez sob a quilha. Simples, robusto e ainda padrão em levantamentos expeditos, canais, dragagem e como apoio ao multibeam.",use:"Canais, dragagem, levantamentos expeditos e redundância do MBES.",models:[
 ["EA 440","Kongsberg Maritime","Ecobatímetro hidrográfico de feixe único para survey costeiro e portuário.","38/200 kHz · saídas NMEA e registro digital"],
 ["Echotrac E20","Teledyne Marine","Sucessor digital da linha Odom Echotrac, padrão em dragagem e survey raso.","Feixe único/dual · interface de rede"],
@@ -1190,7 +1453,8 @@ var FAMILIES = [
 ["System 4900","Klein Marine Systems","Towfish de alta resolução da linha clássica Klein para busca e rota.","100/455/900 kHz · towfish rebocado"],
 ["MA-X View 600","Klein Marine Systems","Side scan com cobertura de nadir (sem buraco sob o fish), evolução da linha Klein.","Tecnologia MA-X · imagem contínua sob o towfish"],
 ["StarFish 990F","Tritech","Side scan compacto de casco/reboque para embarcações pequenas e inspeção costeira.","1 MHz · 35 m de alcance por lado típico"],
-["Scout-MkII","Teledyne Marine","Side scan da linha Marine Sonic (Teledyne) para busca e inspeção em águas rasas.","Frequências altas · towfish compacto"]]},
+["Scout-MkII","Teledyne Marine","Side scan da linha Marine Sonic (Teledyne) para busca e inspeção em águas rasas.","Frequências altas · towfish compacto"],
+["3500","Klein Marine Systems","Towfish side scan clássico da Klein, presença antiga em busca, rota e inspeção costeira.","100/500 kHz típico · towfish rebocado"]]},
 {id:"sbp",name:"Perfilador Sub-Bottom — SBP & Fontes Sísmicas",siglas:"SBP · SEG-Y",what:"Sonar de baixa frequência (chirp, paramétrico, boomer ou sparker) que penetra o sedimento e imageia as camadas abaixo do fundo, revelando paleocanais, rocha rasa e objetos enterrados.",use:"Geotecnia, rotas de cabo/duto, fundações, dragagem e arqueologia submersa.",models:[
 ["3200 / 3100","EdgeTech","Perfiladores chirp rebocados (3200) e de casco/portáteis (3100) da linha clássica EdgeTech.","Chirp 2–16 kHz típico · penetração em sedimento fino"],
 ["SES-2000","Innomar","SBP paramétrico de altíssima resolução vertical, padrão em geotecnia rasa e rotas.","Paramétrico · resolução centimétrica de camadas"],
@@ -1204,7 +1468,8 @@ var FAMILIES = [
 ["AML-3 / AML-6","AML Oceanographic","Sondagens X•Series com sensores intercambiáveis de SV, CTD e turbidez.","Sondas trocáveis em campo · casts rápidos"],
 ["SBE 19plus V2 SeaCAT","Sea-Bird Scientific","CTD científico padrão de navios de pesquisa, referência de qualidade de perfil.","CTD completo · até 7.000 m conforme config."],
 ["RBRconcerto³ CTD","RBR","CTD compacto de alta precisão para pesquisa, metocean e monitoramento contínuo.","CTD + sensores extras · logger autônomo"],
-["SVP 70 / SVP 75","Teledyne Marine","Sensores de velocidade do som da linha RESON para a face do multibeam e casts.","SVS de face (70) e perfilador (75)"]]},
+["SVP 70 / SVP 75","Teledyne Marine","Sensores de velocidade do som da linha RESON para a face do multibeam e casts.","SVS de face (70) e perfilador (75)"],
+["SBE 49 FastCAT","Sea-Bird Scientific","CTD rápido de fluxo bombeado para perfis em movimento e integração em veículos e embarcações.","CTD de resposta rápida · cast em andamento"]]},
 {id:"gnss",name:"GNSS & Posicionamento de Superfície",siglas:"GNSS · GPS · RTK · PPP · NTRIP · RTCM",what:"Receptores multiconstelação que entregam a posição da embarcação — autônoma, diferencial, RTK (centimétrica, perto da costa) ou PPP via satélite (offshore). São a referência primária do DP e de todo o survey.",use:"Posição da embarcação, navegação de linhas, DP, mobilização e controle em terra.",models:[
 ["Seapath 380 / 330","Kongsberg Maritime","Posição + heading + movimento integrados (GNSS + MRU), padrão de referência em navios DP e de survey.","GNSS + inercial integrado · saída para DP e survey"],
 ["DPS 232 / DPS 132","Kongsberg Maritime","Receptores GNSS de referência para sistemas DP, com correções diferenciais e de satélite.","Referência DP · correções Fugro/Veripos compatíveis"],
@@ -1212,14 +1477,16 @@ var FAMILIES = [
 ["PwrPak7 / OEM7 + SPAN","Hexagon / NovAtel","Receptores OEM e integrados GNSS+INS da NovAtel, base de muitos sistemas de survey.","GNSS + INS SPAN · cartões OEM7"],
 ["VERIPOS LD900 / LD8","Hexagon / NovAtel","Receptores com serviço global de correções VERIPOS (Apex/Ultra) para posicionamento offshore sem base local.","PPP global por satélite · padrão offshore"],
 ["AsteRx-U Marine","Septentrio","Receptor marinho multiconstelação com proteção contra interferência e spoofing.","AIM+ anti-jamming · heading opcional"],
-["C-NavX / C-Nav 3050","Oceaneering","Serviço e receptores GNSS de precisão global da C-Nav para posicionamento offshore.","Correções por satélite · precisão decimétrica global"]]},
+["C-NavX / C-Nav 3050","Oceaneering","Serviço e receptores GNSS de precisão global da C-Nav para posicionamento offshore.","Correções por satélite · precisão decimétrica global"],
+["SPS986","Trimble","Antena/receptor GNSS inteligente de survey, usado em embarcações, bases e controle de máquinas.","Multiconstelação · RTK · antena integrada"]]},
 {id:"motion",name:"Movimento, Atitude & Heading — MRU / INS / Gyro",siglas:"MRU · IMU · INS · AHRS · PPS",what:"Sensores que medem heave, roll, pitch e heading para compensar o movimento da embarcação nos dados do MBES, USBL e DP. Erro de MRU/gyro vira erro direto na sondagem.",use:"Compensação de movimento do MBES, referência do DP, patch test e navegação integrada.",models:[
 ["MRU 5+ / MRU H","Kongsberg Maritime","Unidade de referência de movimento clássica dos sistemas Kongsberg e de terceiros.","Heave/roll/pitch · saída serial e rede"],
 ["POS MV OceanMaster / WaveMaster II","Applanix","GNSS-inercial padrão da batimetria: posição, heading e movimento num sistema só.","Roll/pitch de alta precisão · heave em tempo real e TrueHeave"],
 ["Phins / Hydrins","Exail","Sistemas inerciais de navegação (FOG) para navios, ROV e AUV — referência sem GNSS submerso.","INS de fibra óptica · superfície e subsea"],
 ["Quadrans / Octans","Exail","Gyrocompasses e AHRS de fibra óptica para heading e atitude de embarcações e veículos.","Heading FOG · sem partes móveis"],
 ["Ekinox / Apogee","SBG Systems","INS/MRU compactos muito usados em lanchas de survey, USVs e integração com MBES.","MEMS de alto desempenho · Navsight Marine"],
-["SPRINT-Nav","Sonardyne","Navegação híbrida acústico-inercial-Doppler para ROV/AUV num único instrumento subsea.","INS + DVL + pressão · subsea"]]},
+["SPRINT-Nav","Sonardyne","Navegação híbrida acústico-inercial-Doppler para ROV/AUV num único instrumento subsea.","INS + DVL + pressão · subsea"],
+["Ellipse / Navsight Marine","SBG Systems","AHRS/INS compactos (Ellipse) e solução marinha integrada (Navsight) para lanchas, USVs e MBES.","MEMS · heading, atitude e heave"]]},
 {id:"usbl",name:"Posicionamento Acústico — USBL / LBL",siglas:"USBL · LBL · SBL · HiPAP · HPR · APOS · Transponder · Beacon",what:"Posiciona o que está debaixo d'água — ROV, towfish, beacons e estruturas — medindo distância e ângulo (USBL, do casco) ou distâncias a uma rede de transponders no fundo (LBL, o mais preciso).",use:"Navegação de ROV/AUV/towfish, construção subsea, metrologia e referência do DP.",models:[
 ["HiPAP 502 / 352 / 102","Kongsberg Maritime","Linha USBL padrão em navios DP de construção e survey, operada pelo APOS.","Do portátil (102) ao de maior precisão (502) · LBL integrado"],
 ["cNODE / µPAP","Kongsberg Maritime","Transponders subsea cNODE e o USBL portátil µPAP para embarcações menores e mergulho.","Transponder LBL/USBL · µPAP portátil"],
@@ -1227,7 +1494,8 @@ var FAMILIES = [
 ["Compatt 6+ / WSM 6+","Sonardyne","Transponders LBL/USBL de fundo e de veículo — a rede acústica da construção subsea.","LBL de precisão centimétrica · longa duração de bateria"],
 ["Gaps M7","Exail","USBL com antena de fibra óptica pré-calibrada, conhecido pela instalação rápida e uso em USV.","USBL + INS integrado · implantação rápida"],
 ["Canopus","Exail","Transponder LBL inteligente para redes de posicionamento de longo prazo no fundo.","LBL · rede acústica de fundo"],
-["Easytrak Nexus 2 / Alpha","Applied Acoustics","USBL portáteis para survey, mergulho e embarcações de oportunidade.","Portátil · transponders 1000 series"]]},
+["Easytrak Nexus 2 / Alpha","Applied Acoustics","USBL portáteis para survey, mergulho e embarcações de oportunidade.","Portátil · transponders 1000 series"],
+["AvTrak 6","Sonardyne","Transponder acústico de veículo com telemetria, para ROV/AUV em redes USBL/LBL.","Transponder de veículo · telemetria acústica"]]},
 {id:"adcp",name:"Correntes & Velocidade — ADCP / DVL",siglas:"ADCP · DVL",what:"ADCP perfila velocidade e direção da corrente na coluna d'água por efeito Doppler. DVL mede a velocidade do veículo sobre o fundo — a base da navegação de AUV/ROV sem GNSS.",use:"Metocean, apoio a operações, navegação subsea e estudos de corrente e transporte.",models:[
 ["Workhorse Monitor / Sentinel V","Teledyne Marine","ADCPs autônomos clássicos da RD Instruments para fundeio e perfilagem de corrente.","300–1200 kHz · fundeio e casco"],
 ["Pathfinder / Wayfinder DVL","Teledyne Marine","DVLs para ROV, AUV e USV — do survey (Pathfinder) ao compacto Wayfinder.","DVL phased-array · navegação subsea"],
@@ -1239,7 +1507,8 @@ var FAMILIES = [
 {id:"mag",name:"Magnetometria — MAG",siglas:"MAG · UXO",what:"Magnetômetro rebocado que mede anomalias do campo magnético e localiza objetos ferrosos no fundo ou enterrados: dutos, âncoras, cabos armados, minas e UXO.",use:"Levantamento de UXO, rotas de cabo/duto, busca de objetos ferrosos e arqueologia.",models:[
 ["G-882","Geometrics","Magnetômetro marinho de vapor de césio, o towfish magnético mais difundido em survey.","Césio · alta sensibilidade · rebocado"],
 ["SeaSPY2","Marine Magnetics","Magnetômetro Overhauser rebocado, conhecido pela estabilidade e baixo ruído.","Overhauser · gradiômetro opcional"],
-["Explorer","Marine Magnetics","Versão compacta do SeaSPY para embarcações menores e levantamentos costeiros.","Overhauser compacto · gradiômetro"]]},
+["Explorer","Marine Magnetics","Versão compacta do SeaSPY para embarcações menores e levantamentos costeiros.","Overhauser compacto · gradiômetro"],
+["G-857","Geometrics","Magnetômetro marinho de prótons, opção robusta para levantamentos costeiros e de rota.","Prótons · towfish rebocado"]]},
 {id:"rov",name:"ROV — Veículos Operados Remotamente",siglas:"ROV · OCROV · MSROV · WCROV · TMS · LARS",what:"Veículo submarino ligado por umbilical, com câmeras, sonares, manipuladores e skids de sensores. É a ferramenta central de inspeção (GVI/CVI), intervenção e apoio à construção subsea.",use:"Inspeção de dutos e estruturas, touchdown monitoring, metrologia, intervenção e apoio a mergulho.",models:[
 ["Falcon","Saab Seaeye","ROV elétrico de observação/inspeção mais difundido do mundo, portátil e versátil.","Observação · 300 m típico · 5 propulsores"],
 ["Leopard","Saab Seaeye","ROV elétrico de trabalho leve/médio, com força de empuxo de work class elétrico.","Elétrico · até 2.000 m conforme config."],
@@ -1248,7 +1517,9 @@ var FAMILIES = [
 ["Millennium Plus / Magnum Plus","Oceaneering","Work class da frota Oceaneering, onipresentes em suporte a perfuração e construção.","Work class · frota global"],
 ["Quantum / ATOM","SMD","ROVs de trabalho da SMD para construção, renováveis e salvamento.","Work class / survey · trenching support"],
 ["Mojave / Mohican","Forum Energy Technologies","Linha Sub-Atlantic de observação e survey, compacta e de mobilização rápida.","Observação/survey · lançamento por A-frame leve"],
-["Pro 5 / Defender","VideoRay","Micro-ROVs portáteis para inspeção rápida de casco, tanque, porto e busca.","Portátil · uma pessoa opera"]]},
+["Pro 5 / Defender","VideoRay","Micro-ROVs portáteis para inspeção rápida de casco, tanque, porto e busca.","Portátil · uma pessoa opera"],
+["Cougar-XT","Saab Seaeye","ROV elétrico compacto de trabalho leve, entre o Falcon de observação e os work class maiores.","Elétrico · trabalho leve/inspeção"],
+["Perry XLX","Forum Energy Technologies","Work class hidráulico da linha Perry, padrão antigo e ainda presente em construção e intervenção.","Work class · intervenção pesada"]]},
 {id:"auv",name:"AUV & USV — Veículos Autônomos",siglas:"AUV · ASV · USV · SAS",what:"AUV cumpre missão submersa pré-programada sem cabo (INS + DVL + acústica). USV/ASV faz o mesmo na superfície, sem tripulação. Levam MBES, SSS, SBP e SAS por linhas longas e repetíveis.",use:"Levantamentos extensos, inspeção de rotas e dutos, batimetria costeira sem embarcação tripulada.",models:[
 ["HUGIN Superior / HUGIN Edge","Kongsberg Maritime","AUVs de grande profundidade e autonomia, referência em survey e inspeção de dutos com SAS.","Até 6.000 m (Superior) · SAS HISAS"],
 ["REMUS 100 / 300 / 600","Kongsberg Maritime","Família REMUS de AUVs portáteis a médios para survey, ciência e defesa.","100–6.000 m conforme modelo · modular"],
@@ -1256,7 +1527,8 @@ var FAMILIES = [
 ["Slocum Glider","Teledyne Marine","Planador submerso de longa duração para oceanografia e metocean persistente.","Glider · semanas a meses de missão"],
 ["XO-450","XOcean","USV de survey operado remotamente, usado em batimetria offshore sem tripulação a bordo.","USV · MBES + SVP · operação remota"],
 ["Surveyor / Voyager","Saildrone","USVs oceânicos a vento/solar para batimetria e metocean de longa duração.","USV oceânico · missões de meses"],
-["Otter / Mariner","Maritime Robotics","USVs compactos para batimetria e monitoramento costeiro e em águas interiores.","USV compacto · lançamento por rampa/trailer"]]},
+["Otter / Mariner","Maritime Robotics","USVs compactos para batimetria e monitoramento costeiro e em águas interiores.","USV compacto · lançamento por rampa/trailer"],
+["DriX H-8 / H-9","Exail","USVs de survey de média e longa autonomia, com gôndola de sensores e operação supervisionada remotamente.","USV · hidrografia e posicionamento subsea"]]},
 {id:"deck",name:"Convés, Lançamento & Manuseio",siglas:"Winch · A-Frame · LARS · TMS · Slip Ring · Towfish",what:"Guinchos, A-frames, davits e sistemas de lançamento e recolhimento (LARS) que colocam e tiram ROV, towfish e sensores da água com segurança — onde acontece boa parte do risco de convés.",use:"Lançamento/recuperação, manuseio de umbilical e tow cable, mobilização e desmobilização.",models:[
 ["MERMAC Guinchos & A-Frames","MacArtney","Linha de guinchos oceanográficos e de tow, A-frames e LARS sob medida para survey e ROV.","Guinchos elétricos/hidráulicos · slip ring e fibra"],
 ["LARS para ROV/AUV","MacArtney","Sistemas completos de lançamento com cursor, A-frame e controle para ROV e AUV.","LARS dedicado · moonpool ou popa"],
@@ -1269,7 +1541,23 @@ var FAMILIES = [
 ["CARIS HIPS and SIPS","Teledyne Marine","Processamento hidrográfico e de sonar da Teledyne CARIS, padrão em hidrografia oficial.","Batimetria · S-57/S-100 · QC IHO"],
 ["PDS","Teledyne Marine","Plataforma de aquisição e processamento para dragagem, construção e survey (ex-Reson PDS2000).","Aquisição · dragagem/construção"],
 ["HYPACK / HYSWEEP","HYPACK","Levantamento hidrográfico (HYPACK) e multibeam (HYSWEEP) para portos, rios e dragagem.","Hidrográfico · dragagem"],
-["SonarWiz","Chesapeake Technology","Processamento de side scan, sub-bottom e magnetometria — o par padrão do SSS/SBP/MAG.","Geofísica · mosaicos SSS"]]}
+["SonarWiz","Chesapeake Technology","Processamento de side scan, sub-bottom e magnetometria — o par padrão do SSS/SBP/MAG.","Geofísica · mosaicos SSS"],
+["NaviModel","EIVA","Modelagem e análise 3D de dados de survey e inspeção dentro do NaviSuite.","3D · inspeção e as-built"],
+["DREDGEPACK","HYPACK","Módulo de dragagem do HYPACK: posicionamento da draga, volumes e controle de produção.","Dragagem · volumes em tempo real"]]},
+{id:"imagem",name:"Inspeção & Imagem Subsea — FLS, Laser & Câmeras",siglas:"FLS · GVI · CVI · Laser Subsea · Fotogrametria Subsea",what:"Sonares de imageamento frontal (FLS), scanners a laser e câmeras de alta resolução montados em ROV/AUV. É o olho do veículo em água turva (sonar) e o instrumento de medição fina quando a água deixa ver (laser e foto).",use:"Navegação e desvio de obstáculos do ROV, inspeção visual, metrologia, fotogrametria e gêmeo digital de estruturas.",models:[
+["BlueView M900/2250","Teledyne Marine","Sonar de imageamento 2D de dupla frequência: 900 kHz para navegar e detectar, 2250 kHz para identificar de perto.","900/2250 kHz · campo de visão amplo · ROV"],
+["Gemini 720ik","Tritech","Sonar multibeam de imageamento frontal, imagem quase em vídeo para pilotar e inspecionar em visibilidade zero.","720 kHz · 512 feixes · tempo real"],
+["Super SeaKing","Tritech","Sonar de varredura mecânica clássico de ROV para navegação, busca e posicionamento relativo a estruturas.","Varredura mecânica · 675 kHz típico"],
+["Micron Sonar","Tritech","Sonar de imageamento compacto para ROVs pequenos e inspeção em espaços confinados.","Compacto · observação e micro-ROV"],
+["Insight Pro","Voyis","Scanner a laser submarino de longo alcance para nuvem de pontos densa de dutos e estruturas a partir de ROV/AUV.","Laser dinâmico · alcance até 15 m · até 6.000 m de profundidade"],
+["Observer Survey Series","Voyis","Sistema de imagem fotográfica de alta resolução para fotogrametria e inspeção detalhada com escala.","Stills de alta resolução · fotogrametria"]]},
+{id:"metocean",name:"Metocean & Monitoramento — Boias, Ondas & Maré",siglas:"Hs · Tp · Boia Metocean · Weather Window · Hindcast · Marégrafo",what:"Boias fundeadas, sensores de onda e marégrafos que medem vento, onda, corrente e nível do mar no local da operação. São a base para liberar janela de tempo, calibrar previsão e provar as condições reais da campanha.",use:"Planejamento e liberação de operações, estudos metocean, monitoramento ambiental e apoio a porto e dragagem.",models:[
+["Directional Waverider DWR-MkIII / DWR4","Datawell","Boia esférica de onda direcional, referência mundial para Hs, período e direção de onda.","Onda direcional · fundeio costeiro e oceânico"],
+["WatchKeeper","AXYS Technologies","Boia metocean leve e robusta para onda, vento e qualidade da água em costa, porto e reservatório.","1,7 m / 2,6 m · sensor de onda TRIAXYS"],
+["TRIAXYS","AXYS Technologies","Sensor direcional de onda que equipa boias AXYS e plataformas de terceiros.","Onda direcional · integração em boia"],
+["TideMaster","Valeport","Marégrafo portátil de pressão/radar para redução de maré em levantamentos costeiros e portuários.","Nível do mar · registro autônomo e telemetria"],
+["SBE 26plus","Sea-Bird Scientific","Registrador de onda e maré de fundo para estudos costeiros e redução batimétrica de longa duração.","Pressão de fundo · onda e maré"],
+["RBRsolo³ D|wave","RBR","Logger compacto de pressão com processamento de onda para monitoramento costeiro e metocean leve.","Pressão + onda · autônomo compacto"]]}
 ];
 /* Termo do glossário (sigla) -> família de equipamento */
 var EQUIP_MAP = {
@@ -1280,10 +1568,10 @@ var EQUIP_MAP = {
 "USBL":"usbl","SBL":"usbl","LBL":"usbl","LBL Array":"usbl","HiPAP":"usbl","HPR":"usbl","APOS":"usbl","Transponder":"usbl","Beacon":"usbl","USBL Cal":"usbl",
 "ADCP":"adcp","DVL":"adcp",
 "MAG":"mag","UXO":"mag",
-"ROV":"rov","OCROV":"rov","MSROV":"rov","WCROV":"rov","TMS":"rov","FLS":"rov","CP":"rov","GVI":"rov","CVI":"rov",
+"ROV":"rov","OCROV":"rov","MSROV":"rov","WCROV":"rov","TMS":"rov","FLS":"imagem","CP":"rov","GVI":"rov","CVI":"rov",
 "AUV":"auv","USV":"auv","ASV":"auv",
 "Winch":"deck","A-Frame":"deck","Davit":"deck","LARS":"deck","Slip Ring":"deck","Sheave":"deck","Depressor":"deck","V-Fin":"deck","Tether":"deck",
-"LiDAR":"mbes","Marégrafo":"ocean"
+"LiDAR":"mbes","Marégrafo":"ocean","Laser Subsea":"imagem","Fotogrametria Subsea":"imagem","Boia Metocean":"metocean","Weather Window":"metocean","Hindcast":"metocean","Espectro de Ondas":"metocean","Hs":"metocean","Tp":"metocean"
 };
 
 /* Foto real representativa de cada família: [arquivo, legenda identificando o equipamento da foto] */
@@ -1321,6 +1609,8 @@ function equipArt(id){
   rov:'<rect width="400" height="180" fill="#0a1e35"/><path d="M200 0 V52" stroke="#9db0cf" stroke-width="3"/><g fill="none" stroke="#fbbf24" stroke-width="5"><rect x="138" y="56" width="124" height="72" rx="12"/></g><circle cx="168" cy="92" r="13" fill="#38bdf8"/><circle cx="206" cy="92" r="13" fill="#38bdf8"/><rect x="150" y="118" width="100" height="8" fill="#2dd4bf"/><path d="M262 76 l34 20 M262 108 l30-6" stroke="#e8eef9" stroke-width="5"/>',
   auv:'<rect width="400" height="180" fill="#0a1e35"/><g fill="#fbbf24"><ellipse cx="190" cy="96" rx="86" ry="20"/><path d="M262 84 L292 68 V124 L262 108 Z"/><rect x="150" y="72" width="18" height="10" rx="3"/></g><path d="M104 96 H56 M120 82 L84 66 M120 110 L84 126" stroke="rgba(56,189,248,.6)" stroke-width="4"/>',
   deck:'<rect width="400" height="180" fill="#0e2a47"/><rect y="140" width="400" height="40" fill="#12365c"/><path d="M110 140 L200 44 L290 140" stroke="#e8eef9" stroke-width="8" fill="none"/><path d="M200 52 V104" stroke="#fbbf24" stroke-width="3"/><rect x="182" y="104" width="36" height="24" rx="4" fill="#fbbf24"/><circle cx="86" cy="128" r="18" fill="none" stroke="#2dd4bf" stroke-width="5"/>',
+  imagem:'<rect width="400" height="180" fill="#0a1e35"/><g fill="none" stroke="#fbbf24" stroke-width="5"><rect x="52" y="64" width="86" height="58" rx="10"/></g><circle cx="82" cy="93" r="11" fill="#38bdf8"/><path d="M138 70 L330 30 L330 156 L138 116 Z" fill="rgba(56,189,248,.22)"/><path d="M138 93 H330" stroke="#38bdf8" stroke-width="2"/><rect x="300" y="66" width="14" height="54" fill="#2dd4bf"/>',
+  metocean: sea+'<g fill="#fbbf24"><circle cx="200" cy="104" r="20"/></g><path d="M200 84 V52 M182 62 H218" stroke="#e8eef9" stroke-width="5"/><path d="M200 124 Q190 148 204 168" stroke="#9db0cf" stroke-width="3" fill="none" stroke-dasharray="5 4"/><path d="M56 60 Q86 46 116 60 M284 52 Q314 38 344 52" stroke="rgba(56,189,248,.7)" stroke-width="3" fill="none"/>',
   soft:'<rect width="400" height="180" fill="#0b1120"/><rect x="56" y="30" width="288" height="120" rx="10" fill="#121c33" stroke="#22304f" stroke-width="2"/><path d="M56 96 Q120 66 180 92 T344 84" stroke="#38bdf8" stroke-width="3" fill="none"/><path d="M56 116 Q130 92 200 112 T344 106" stroke="#2dd4bf" stroke-width="2" fill="none"/><g fill="#22304f"><rect x="70" y="42" width="70" height="10" rx="3"/><rect x="70" y="58" width="46" height="8" rx="3"/></g><circle cx="316" cy="52" r="9" fill="#fbbf24"/>'
   };
   return '<svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração da família de equipamento">' + (arts[id] || arts.soft) + '</svg>';
@@ -1377,6 +1667,14 @@ if ("serviceWorker" in navigator && window.isSecureContext){
 
 /* ============ Lógica: Equipamentos ============ */
 var eqState = { q:"", fam:"all", maker:"all", sub:"models" };
+/* Equipamentos recolhidos por padrão (só o nome visível): família, modelo e fabricante.
+   Com busca ou filtro ativo, a família correspondente já abre para mostrar os modelos (também recolhidos). */
+var expandedEqFams = {};
+var expandedEqModels = {};
+var expandedMakers = {};
+function isEqFiltering(){ return !!(normStr(eqState.q).trim() || eqState.fam !== "all" || eqState.maker !== "all"); }
+function eqFamOpen(f){ return (f.id in expandedEqFams) ? !!expandedEqFams[f.id] : isEqFiltering(); }
+function eqModelKey(f, m){ return f.id + "|" + m[0] + "|" + m[1]; }
 var allModels = [];
 FAMILIES.forEach(function(f){ f.models.forEach(function(m){ allModels.push({fam:f, m:m}); }); });
 var makerNames = Object.keys(MAKERS).sort();
@@ -1407,6 +1705,31 @@ tabEquip.addEventListener("click", function(){ setMainView("equip"); });
 var eqQ = document.getElementById("eqQ");
 var eqMakerSel = document.getElementById("eqMakerSel");
 var eqChips = document.getElementById("eqChips");
+var eqFilterToggle = document.getElementById("eqFilterToggle");
+var eqFilterPanel = document.getElementById("eqFilterPanel");
+var eqFilterSummary = document.getElementById("eqFilterSummary");
+function setEqFilterPanel(open){
+  eqFilterPanel.hidden = !open;
+  eqFilterToggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+eqFilterToggle.addEventListener("click", function(){ setEqFilterPanel(eqFilterPanel.hidden); });
+function updateEqFilterSummary(){
+  var parts = [];
+  if (eqState.fam === "all"){ parts.push("Todas as famílias"); }
+  else {
+    var fam = FAMILIES.filter(function(f){ return f.id === eqState.fam; })[0];
+    parts.push(fam ? fam.name.split("—")[0].trim() : eqState.fam);
+  }
+  if (eqState.maker !== "all") parts.push(eqState.maker);
+  if (eqState.sub === "makers") parts.push("Fabricantes");
+  var label = parts.join(" · ");
+  eqFilterSummary.textContent = label;
+  eqFilterToggle.classList.toggle("has-active", eqState.fam !== "all" || eqState.maker !== "all" || eqState.sub === "makers");
+  eqFilterToggle.setAttribute("aria-label", "Filtros de equipamentos: " + label + ". " + (eqFilterPanel.hidden ? "Abrir filtros" : "Fechar filtros"));
+}
+function collapseEqFiltersOnMobile(){
+  if (window.innerWidth < 760 && !eqFilterPanel.hidden) setEqFilterPanel(false);
+}
 var eqResults = document.getElementById("eqResults");
 var makerResults = document.getElementById("makerResults");
 function buildEqFilters(){
@@ -1416,7 +1739,7 @@ function buildEqFilters(){
   var html = '<button type="button" class="chip" data-eqfam="all" aria-pressed="true">Todas as famílias<small>' + allModels.length + '</small></button>';
   FAMILIES.forEach(function(f){ html += '<button type="button" class="chip" data-eqfam="' + f.id + '" aria-pressed="false">' + escapeHtml(f.name.split("—")[0].trim()) + '<small>' + f.models.length + '</small></button>'; });
   eqChips.innerHTML = html;
-  eqChips.querySelectorAll(".chip").forEach(function(ch){ ch.addEventListener("click", function(){ eqState.fam = ch.getAttribute("data-eqfam"); syncEqUI(); renderEquip(); }); });
+  eqChips.querySelectorAll(".chip").forEach(function(ch){ ch.addEventListener("click", function(){ eqState.fam = ch.getAttribute("data-eqfam"); syncEqUI(); renderEquip(); collapseEqFiltersOnMobile(); }); });
   document.getElementById("statFam").textContent = FAMILIES.length;
   document.getElementById("statModels").textContent = allModels.length;
   document.getElementById("statMakers").textContent = makerNames.length;
@@ -1429,23 +1752,32 @@ function syncEqUI(){
   document.getElementById("eqSubModels").setAttribute("aria-pressed", eqState.sub === "models" ? "true" : "false");
   document.getElementById("eqSubMakers").setAttribute("aria-pressed", eqState.sub === "makers" ? "true" : "false");
   document.getElementById("eqClearQ").style.display = eqState.q ? "block" : "none";
+  updateEqFilterSummary();
 }
 eqQ.addEventListener("input", function(){ eqState.q = eqQ.value; syncEqUI(); renderEquip(); });
 document.getElementById("eqClearQ").addEventListener("click", function(){ eqQ.value=""; eqState.q=""; syncEqUI(); renderEquip(); eqQ.focus(); });
-eqMakerSel.addEventListener("change", function(){ eqState.maker = eqMakerSel.value; syncEqUI(); renderEquip(); });
-document.getElementById("eqSubModels").addEventListener("click", function(){ eqState.sub="models"; syncEqUI(); renderEquip(); });
-document.getElementById("eqSubMakers").addEventListener("click", function(){ eqState.sub="makers"; syncEqUI(); renderEquip(); });
-document.getElementById("eqReset").addEventListener("click", function(){ eqQ.value=""; eqState.q=""; eqState.fam="all"; eqState.maker="all"; syncEqUI(); renderEquip(); });
+eqMakerSel.addEventListener("change", function(){ eqState.maker = eqMakerSel.value; syncEqUI(); renderEquip(); collapseEqFiltersOnMobile(); });
+document.getElementById("eqSubModels").addEventListener("click", function(){ eqState.sub="models"; syncEqUI(); renderEquip(); collapseEqFiltersOnMobile(); });
+document.getElementById("eqSubMakers").addEventListener("click", function(){ eqState.sub="makers"; syncEqUI(); renderEquip(); collapseEqFiltersOnMobile(); });
+document.getElementById("eqReset").addEventListener("click", function(){ eqQ.value=""; eqState.q=""; eqState.fam="all"; eqState.maker="all"; eqState.sub="models"; syncEqUI(); renderEquip(); });
 
 function modelCardHtml(fam, m){
   var mk = MAKERS[m[1]] || ["#","", "", ""];
-  return '<article class="eq-card">' +
-    '<div class="eq-card-top"><span class="eq-model">' + highlight(m[0], eqState.q) + '</span><span class="eq-maker-badge">' + escapeHtml(m[1]) + '</span></div>' +
-    '<p class="eq-note">' + highlight(m[2], eqState.q) + '</p>' +
-    (m[3] ? '<div class="eq-spec">' + escapeHtml(m[3]) + '</div>' : '') +
-    '<div class="eq-card-foot">' +
-      (m[4] ? '<a class="eq-btn doc" href="' + m[4] + '" target="_blank" rel="noopener">Datasheet (PDF) ↗</a>' : '<a class="eq-btn doc" href="' + mk[0] + '" target="_blank" rel="noopener">Manuais e datasheets — site oficial ↗</a>') +
-      '<a class="eq-btn" href="' + mk[0] + '" target="_blank" rel="noopener">Site do fabricante ↗</a>' +
+  var key = eqModelKey(fam, m);
+  var open = !!expandedEqModels[key];
+  var bodyId = "eqbody-" + fam.id + "-" + (m[0] + "-" + m[1]).replace(/[^A-Za-z0-9]+/g, "-");
+  return '<article class="eq-card compact-eq' + (open ? ' expanded' : '') + '">' +
+    '<button type="button" class="eq-compact-head" data-eqmodel="' + escapeHtml(key) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="' + bodyId + '" aria-label="' + escapeHtml(m[0]) + (open ? ' — recolher detalhes' : ' — ver detalhes') + '">' +
+      '<span class="eq-model">' + highlight(m[0], eqState.q) + '</span>' + CHEV_SVG +
+    '</button>' +
+    '<div class="eq-compact-body" id="' + bodyId + '"' + (open ? '' : ' hidden') + '>' +
+      '<div class="eq-card-top"><span class="eq-maker-badge">' + escapeHtml(m[1]) + '</span></div>' +
+      '<p class="eq-note">' + highlight(m[2], eqState.q) + '</p>' +
+      (m[3] ? '<div class="eq-spec">' + escapeHtml(m[3]) + '</div>' : '') +
+      '<div class="eq-card-foot">' +
+        (m[4] ? '<a class="eq-btn doc" href="' + m[4] + '" target="_blank" rel="noopener">Datasheet (PDF) ↗</a>' : '<a class="eq-btn doc" href="' + mk[0] + '" target="_blank" rel="noopener">Manuais e datasheets — site oficial ↗</a>') +
+        '<a class="eq-btn" href="' + mk[0] + '" target="_blank" rel="noopener">Site do fabricante ↗</a>' +
+      '</div>' +
     '</div></article>';
 }
 function renderEquip(){
@@ -1464,10 +1796,30 @@ function renderEquip(){
     makerResults.innerHTML = list.length ? '<div class="maker-grid">' + list.map(function(n){
       var d = MAKERS[n];
       var count = allModels.filter(function(x){ return x.m[1] === n; }).length;
-      return '<article class="maker-card"><div><h4>' + highlight(n, eqState.q) + '</h4><span class="country">' + escapeHtml(d[1]) + ' · ' + count + (count===1 ? " modelo no catálogo" : " modelos no catálogo") + '</span></div>' +
-      '<p>' + highlight(d[2], eqState.q) + '</p><div class="lines">' + escapeHtml(d[3]) + '</div>' +
-      '<div class="eq-card-foot"><a class="eq-btn doc" href="' + d[0] + '" target="_blank" rel="noopener">Site oficial — manuais e datasheets ↗</a></div></article>';
+      var open = !!expandedMakers[n];
+      var bodyId = "makerbody-" + n.replace(/[^A-Za-z0-9]+/g, "-");
+      return '<article class="maker-card compact-maker' + (open ? ' expanded' : '') + '">' +
+      '<button type="button" class="eq-compact-head" data-maker-toggle="' + escapeHtml(n) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="' + bodyId + '" aria-label="' + escapeHtml(n) + (open ? ' — recolher detalhes' : ' — ver detalhes') + '">' +
+        '<span class="eq-model">' + highlight(n, eqState.q) + '</span>' + CHEV_SVG +
+      '</button>' +
+      '<div class="eq-compact-body" id="' + bodyId + '"' + (open ? '' : ' hidden') + '>' +
+        '<div><span class="country">' + escapeHtml(d[1]) + ' · ' + count + (count===1 ? " modelo no catálogo" : " modelos no catálogo") + '</span></div>' +
+        '<p>' + highlight(d[2], eqState.q) + '</p><div class="lines">' + escapeHtml(d[3]) + '</div>' +
+        '<div class="eq-card-foot"><a class="eq-btn doc" href="' + d[0] + '" target="_blank" rel="noopener">Site oficial — manuais e datasheets ↗</a></div>' +
+      '</div></article>';
     }).join("") + '</div>' : "";
+    makerResults.querySelectorAll("[data-maker-toggle]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var n = btn.getAttribute("data-maker-toggle");
+        var card = btn.closest(".maker-card");
+        var body = card ? card.querySelector(".eq-compact-body") : null;
+        var open = body ? body.hidden : true;
+        if (open){ expandedMakers[n] = true; } else { delete expandedMakers[n]; }
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (body) body.hidden = !open;
+        if (card) card.classList.toggle("expanded", open);
+      });
+    });
     return;
   }
   var shown = 0, html = "";
@@ -1483,18 +1835,49 @@ function renderEquip(){
     shown += models.length;
     var makersInFam = [];
     f.models.forEach(function(m){ if (makersInFam.indexOf(m[1]) === -1) makersInFam.push(m[1]); });
-    html += '<section class="eq-family" id="eqfam-' + f.id + '">' +
+    var famOpen = eqFamOpen(f);
+    html += '<section class="eq-family' + (famOpen ? ' fam-expanded' : '') + '" id="eqfam-' + f.id + '">' +
+      '<button type="button" class="eq-fam-head" data-eqfam-toggle="' + f.id + '" aria-expanded="' + (famOpen ? "true" : "false") + '" aria-controls="eqfambody-' + f.id + '" aria-label="' + escapeHtml(f.name) + (famOpen ? ' — recolher família' : ' — ver equipamentos da família') + '">' +
+        '<span class="eq-fam-title"><span class="eq-fam-name">' + escapeHtml(f.name) + '</span><span class="eq-fam-siglas">' + escapeHtml(f.siglas) + '</span></span>' +
+        '<span class="eq-fam-meta"><span class="eq-fam-count">' + models.length + (models.length === 1 ? ' modelo' : ' modelos') + '</span>' + CHEV_SVG + '</span>' +
+      '</button>' +
+      '<div class="eq-fam-body" id="eqfambody-' + f.id + '"' + (famOpen ? '' : ' hidden') + '>' +
       '<div class="eq-hero"><div class="eq-art">' + (FAM_PHOTO[f.id] ? '<img src="' + FAM_PHOTO[f.id][0] + '" alt="' + escapeHtml(FAM_PHOTO[f.id][1].replace("Foto: ","")) + '" loading="lazy" /><span class="eq-photo-cap">' + escapeHtml(FAM_PHOTO[f.id][1]) + '</span>' : equipArt(f.id)) + '</div><div class="eq-hero-body">' +
       '<h3>' + escapeHtml(f.name) + '</h3><div class="eq-siglas">' + escapeHtml(f.siglas) + '</div>' +
       '<p><b>O que faz:</b> ' + escapeHtml(f.what) + '</p><p><b>Uso típico:</b> ' + escapeHtml(f.use) + '</p>' +
       '<div class="eq-makers-line">Fabricantes nesta família: ' + makersInFam.map(escapeHtml).join(" · ") + '</div>' +
       '<div style="margin-top:10px"><button type="button" class="btn" data-backgloss="' + f.id + '">Ver no glossário</button></div>' +
       '</div></div>' +
-      '<div class="eq-models">' + models.map(function(m){ return modelCardHtml(f, m); }).join("") + '</div></section>';
+      '<div class="eq-models">' + models.map(function(m){ return modelCardHtml(f, m); }).join("") + '</div>' +
+      '</div></section>';
   });
   document.getElementById("statEqShown").textContent = shown;
   document.getElementById("eqEmpty").hidden = shown > 0;
   eqResults.innerHTML = html;
+  eqResults.querySelectorAll("[data-eqfam-toggle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id = btn.getAttribute("data-eqfam-toggle");
+      var sec = btn.closest(".eq-family");
+      var body = document.getElementById("eqfambody-" + id);
+      var open = body ? body.hidden : true;
+      expandedEqFams[id] = open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (body) body.hidden = !open;
+      if (sec) sec.classList.toggle("fam-expanded", open);
+    });
+  });
+  eqResults.querySelectorAll("[data-eqmodel]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-eqmodel");
+      var card = btn.closest(".eq-card");
+      var body = card ? card.querySelector(".eq-compact-body") : null;
+      var open = body ? body.hidden : true;
+      if (open){ expandedEqModels[key] = true; } else { delete expandedEqModels[key]; }
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (body) body.hidden = !open;
+      if (card) card.classList.toggle("expanded", open);
+    });
+  });
   eqResults.querySelectorAll("[data-backgloss]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var fam = FAMILIES.filter(function(f){ return f.id === btn.getAttribute("data-backgloss"); })[0];
